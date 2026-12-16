@@ -1,6 +1,6 @@
 # Integer Relations and Quantitative Bounds for Translational Covering Densities
 
-**Preliminary research draft for GitHub dissemination.** This repository is maintained by the project owner (GitHub: `Fuji123-INIAD`). The draft has not been submitted to a venue or reviewed by human experts. AI systems performed a substantial majority of the research, proof development and drafting; the prospective author's own independent verification remains pending. Historical priority, final authorship and affiliation remain unresolved. No additional reuse license is designated; existing third-party terms and notices remain applicable. See [the disclosure](DISCLOSURE.md).
+**Preliminary research draft for GitHub dissemination.** This repository is maintained by the project owner (GitHub: `Fuji123-INIAD`). The draft has not been submitted to a venue or reviewed by human experts. AI systems (Chat 6 Pro, 6.2 Sol, 6.2 Astra, and 6.3 Astra) performed a substantial majority of the research, proof development and drafting; the prospective author's own independent verification remains pending. Historical priority, final authorship and affiliation remain unresolved. No additional reuse license is designated; existing third-party terms and notices remain applicable. See [the disclosure](DISCLOSURE.md).
 
 [Paper (PDF)](paper/main.pdf) · [Source](paper/main.tex) · [28 results and Lean declarations](lean/INDEX.md) · [Verification](VERIFICATION.md) · [Literature and disclosure](DISCLOSURE.md)
 
@@ -22,4 +22,4 @@ For Lean, follow [the pinned environment and commands](VERIFICATION.md). A prior
 
 ## 日本語概要
 
-有限個の点を平行移動して格子を覆うとき、短い整数関係だけから必要な中心の密度をどこまで推定できるかを調べます。3.1 では格子の商への射影と被覆密度を結び、5.1 では平面4点の族について周期によらない下界を示します。どちらも寄与候補で、歴史的初出は未確定です。公開文献に基づく調査を行いましたが、Schmidt–Tuller I・II と Schmidt の計3件は本文のAI利用許諾が未確認で、本文比較も未実施です。Lean と独立AI査読の対象は番号付き28結果です。著者本人の理解と独立検証、人間の専門家による査読、正式な著者表示の確定は完了していません。GitHubでの研究途中の成果の共有を目的とし、学術誌等への投稿・掲載とは区別します。
+有限個の点を平行移動して格子を覆うとき、短い整数関係だけから必要な中心の密度をどこまで推定できるかを調べます。3.1 では格子の商への射影と被覆密度を結び、5.1 では平面4点の族について周期によらない下界を示します。どちらも寄与候補で、歴史的初出は未確定です。公開文献に基づく調査を行いましたが、Schmidt–Tuller I・II と Schmidt の計3件は本文のAI利用許諾が未確認で、本文比較も未実施です。使用モデルは Chat 6 Pro、6.2 Sol、6.2 Astra、6.3 Astra です。Lean と独立AI査読の対象は番号付き28結果です。著者本人の理解と独立検証、人間の専門家による査読、正式な著者表示の確定は完了していません。GitHubでの研究途中の成果の共有を目的とし、学術誌等への投稿・掲載とは区別します。
