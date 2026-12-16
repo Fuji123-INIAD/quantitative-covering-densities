@@ -1,0 +1,78 @@
+\section{Several shapes with nonnegative costs}\label{wt:section}
+
+In a finitely generated abelian group $G$, let the finite shapes
+$S_1,\ldots,S_a$ have nonempty union $S$ and nonnegative real costs
+$w_j$. A centre of type $j$ covers its translate of $S_j$.
+Let $c_w$ be the infimum over periodic covers of the sum of the
+type fractions multiplied by their respective costs. One can always
+take a common period by intersection. For a finite demand set $F$
+let $b_w(F)$ be the minimum total cost of a finite cover of $F$,
+restricting each type to $F-S_j$.
+
+\begin{proposition}\label{wt:window}
+For finite nonempty $E$ and $F=E+S$,
+\[
+ \frac{b_w(F)}{|E+S-S|}\le c_w\le\frac{b_w(F)}{|E|}.
+\]
+\end{proposition}
+\begin{proof}
+Given a periodic cover with fractions $\rho_j$, average the costs
+of centres meeting translated demands over a common period quotient.
+This gives
+$b_w(F)\le\sum_j w_j\rho_j|F-S_j|\le |E+S-S|\sum_j w_j\rho_j$.
+For the reverse estimate choose a finite quotient injective on $E$
+and an optimal typed cover of that quotient. Remove every centre in
+one translate of the image of $E$. All demands possibly lost lie in
+the corresponding translate of the image of $F$, so a translated
+image of a local optimum repairs them at cost at most $b_w(F)$.
+By optimality, removed cost is at most this amount. Its average over
+translations is $|E|$ times the quotient cost per point. Pull the
+quotient cover back to $G$.
+\end{proof}
+
+Suppose the union is the marked set and two configurations agree
+on $P_{2t}$, on the list of types containing each mark, and on costs.
+With $E=E_{t-1}$ the local incidences are recovered as in
+Theorem~\ref{loc:elementary}, keeping the type label when subtracting a mark.
+The common bounds and root-ball growth give, for integers $t>m$,
+\[
+ c_w(K)\le\frac{t}{t-m}c_w(J),\qquad
+ c_w(J)\le\frac{t}{t-m}c_w(K).
+\]
+If either cost vanishes, both vanish. Exact local minimization uses
+rational arithmetic for rational costs, or an oracle comparing finite
+cost sums for abstract real inputs. The latter yields symbolic
+endpoints. Numerical rational enclosures also require access to
+numerical approximations of the costs.
+
+For comparison, the proof of Salo and T\"orm\"a
+\cite[Lemma 3.7, v4]{STorma2024} gives another approximation route
+for a \emph{fixed} configuration. On $\Z^r\oplus T$ with $T$ finite
+encode all chosen pairs in a layer by a subset of
+$T\times\{1,\ldots,a\}$, charging their total cost divided by $|T|$.
+The full symbol is safe since adding centres preserves coverage.
+For $r>0$ put $M=\max_{s\in S}\|\pi_{\Z^r}(s)\|_\infty$, measuring
+displacement from zero. On $Q=\{0,\ldots,N-1\}^r$, $N>2M$, minimize
+the average symbol cost $L_N$, testing just those demands in $Q\times T$
+whose possible centres all lie there. Averaging restrictions of any
+periodic cover gives $L_N\le c_w$: a common period contains
+$n\Z^r\times\{0\}$ for some $n$, so the symbol average over a period
+equals the cost per group element.
+
+Overwrite the symbol at each site of $Q$ having some coordinate
+below $M$ or at least $N-M$ with the full symbol and repeat with
+period $N\Z^r$ in the free coordinates. Each omitted demand in
+$Q\times T$ has a possible centre with some coordinate in
+$[-M,-1]$ or $[N,N+M-1]$. Reduction modulo $N$ puts it in the
+overwritten collar, with the same torsion coordinate and type.
+Tested demands remain served. The full symbol costs $\sum_j w_j$,
+so nonnegativity gives
+\[
+ 0\le c_w-L_N\le\Bigl(\sum_j w_j\Bigr)
+                  \bigl[1-(1-2M/N)^r\bigr].
+\]
+This tends effectively to zero for fixed rational costs. If $M=0$
+the collar is empty and every demand in the box is tested. Rank zero
+requires only finite optimization on $T$.
+This adapts the frequency argument to a single total cost and gives
+no uniform relation radius.

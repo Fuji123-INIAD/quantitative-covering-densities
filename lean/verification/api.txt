@@ -1,0 +1,331 @@
+AddCommGroup.equiv_free_prod_directSum_zmod.{u} (G : Type u) [AddCommGroup G] [hG : AddGroup.FG G] :
+  ∃ (n : ℕ) (ι : Type) (x : Fintype ι) (p : ι → ℕ) (_ : ∀ (i : ι), Nat.Prime (p i)) (e : ι → ℕ),
+    Nonempty (G ≃+ (Fin n →₀ ℤ) × DirectSum ι fun (i : ι) => ZMod (p i ^ e i))
+Module.Finite.iff_addGroup_fg.{u_6} {G : Type u_6} [AddCommGroup G] : Module.Finite ℤ G ↔ AddGroup.FG G
+ZMod.intCast_eq_intCast_iff_dvd_sub (a b : ℤ) (c : ℕ) : ↑a = ↑b ↔ ↑c ∣ b - a
+QuotientAddGroup.kerLift_injective.{u, v} {G : Type u} [AddGroup G] {H : Type v} [AddGroup H] (φ : G →+ H) :
+  Function.Injective ⇑(QuotientAddGroup.kerLift φ)
+Finite.of_injective.{u_4, u_5} {α : Sort u_4} {β : Sort u_5} [Finite β] (f : α → β) (H : Function.Injective f) :
+  Finite α
+AddSubgroup.toIntSubmodule_toAddSubgroup.{u_3} {M : Type u_3} [AddCommGroup M] (S : AddSubgroup M) :
+  (AddSubgroup.toIntSubmodule S).toAddSubgroup = S
+Int.eq_zero_of_dvd_of_natAbs_lt_natAbs {d n : ℤ} (h : d ∣ n) (h₁ : n.natAbs < d.natAbs) : n = 0
+Finset.le_sup.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {b : β} (hb : b ∈ s) : f b ≤ s.sup f
+QuotientAddGroup.quotientKerEquivRange.{u, v} {G : Type u} [AddGroup G] {H : Type v} [AddGroup H] (φ : G →+ H) :
+  G ⧸ φ.ker ≃+ ↥φ.range
+QuotientAddGroup.quotientKerEquivOfSurjective.{u, v} {G : Type u} [AddGroup G] {H : Type v} [AddGroup H] (φ : G →+ H)
+  (hφ : Function.Surjective ⇑φ) : G ⧸ φ.ker ≃+ H
+Nat.cast_pos.{u_3} {α : Type u_3} [Semiring α] [PartialOrder α] [IsOrderedRing α] [Nontrivial α] {n : ℕ} :
+  0 < ↑n ↔ 0 < n
+Finset.sum_eq_zero_iff_of_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [PartialOrder N]
+  [IsOrderedAddMonoid N] {f : ι → N} {s : Finset ι} : (∀ i ∈ s, 0 ≤ f i) → (∑ i ∈ s, f i = 0 ↔ ∀ i ∈ s, f i = 0)
+Finset.sum_eq_zero_iff_of_nonpos.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [PartialOrder N]
+  [IsOrderedAddMonoid N] {f : ι → N} {s : Finset ι} : (∀ i ∈ s, f i ≤ 0) → (∑ i ∈ s, f i = 0 ↔ ∀ i ∈ s, f i = 0)
+DFinsupp.fintype.{u_1, u_2} {ι : Type u_1} {π : ι → Type u_2} [DecidableEq ι] [(i : ι) → Zero (π i)] [Fintype ι]
+  [(i : ι) → Fintype (π i)] : Fintype (Π₀ (i : ι), π i)
+AddSubgroup.finiteIndex_of_finite_quotient.{u_1} {G : Type u_1} [AddGroup G] {H : AddSubgroup G} [Finite (G ⧸ H)] :
+  H.FiniteIndex
+Function.Surjective.forall.{u_1, u_2} {α : Sort u_1} {β : Sort u_2} {f : α → β} (hf : Function.Surjective f)
+  {p : β → Prop} : (∀ (y : β), p y) ↔ ∀ (x : α), p (f x)
+Nat.sInf_mem {s : Set ℕ} (h : s.Nonempty) : sInf s ∈ s
+Nat.sInf_le {s : Set ℕ} {m : ℕ} (hm : m ∈ s) : sInf s ≤ m
+Finset.exists_min_image.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] (s : Finset β) (f : β → α)
+  (h : s.Nonempty) : ∃ x ∈ s, ∀ x' ∈ s, f x ≤ f x'
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+Finset.card_eq_sum_ones.{u_1} {ι : Type u_1} (s : Finset ι) : s.card = ∑ x ∈ s, 1
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ {a ∈ s | p a}, f a = ∑ a ∈ s, if p a then f a else 0
+Finset.sum_comm.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : Finset α} {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+Finset.sum_le_sum.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [PartialOrder N] [IsOrderedAddMonoid N]
+  {f g : ι → N} {s : Finset ι} (h : ∀ i ∈ s, f i ≤ g i) : ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i
+Equiv.sum_comp.{u_6, u_7, u_8} {ι : Type u_6} {κ : Type u_7} {α : Type u_8} [Fintype ι] [Fintype κ] [AddCommMonoid α]
+  (e : ι ≃ κ) (g : κ → α) : ∑ i : ι, g (e i) = ∑ i : κ, g i
+Equiv.addRight.{u_5} {G : Type u_5} [AddGroup G] (a : G) : Equiv.Perm G
+Finset.card_image_of_injOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [DecidableEq β]
+  (H : Set.InjOn f ↑s) : (Finset.image f s).card = s.card
+Finset.card_image_le.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [DecidableEq β] :
+  (Finset.image f s).card ≤ s.card
+Finset.card_sdiff_add_card_inter.{u_1} {α : Type u_1} [DecidableEq α] (s t : Finset α) :
+  (s \ t).card + (s ∩ t).card = s.card
+Finset.card_union_le.{u_1} {α : Type u_1} [DecidableEq α] (s t : Finset α) : (s ∪ t).card ≤ s.card + t.card
+Finset.mem_sub.{u_2} {α : Type u_2} [DecidableEq α] [Sub α] {s t : Finset α} {a : α} :
+  a ∈ s - t ↔ ∃ b ∈ s, ∃ c ∈ t, b - c = a
+Finset.mem_add.{u_2} {α : Type u_2} [DecidableEq α] [Add α] {s t : Finset α} {x : α} :
+  x ∈ s + t ↔ ∃ y ∈ s, ∃ z ∈ t, y + z = x
+QuotientAddGroup.eq.{u_1} {α : Type u_1} [AddGroup α] {s : AddSubgroup α} {a b : α} : ↑a = ↑b ↔ -a + b ∈ s
+QuotientAddGroup.mk'_surjective.{u} {G : Type u} [AddGroup G] (N : AddSubgroup G) [nN : N.Normal] :
+  Function.Surjective ⇑(QuotientAddGroup.mk' N)
+AddSubgroup.fintypeQuotientOfFiniteIndex.{u_1} {G : Type u_1} [AddGroup G] {H : AddSubgroup G} [H.FiniteIndex] :
+  Fintype (G ⧸ H)
+AddSubgroup.toIntSubmodule.{u_3} {M : Type u_3} [AddCommGroup M] : AddSubgroup M ≃o Submodule ℤ M
+Nat.cast_mul.{u_1} {α : Type u_1} [NonAssocSemiring α] (m n : ℕ) : ↑(m * n) = ↑m * ↑n
+Int.cast_natCast.{u} {R : Type u} [AddGroupWithOne R] (n : ℕ) : ↑↑n = ↑n
+le_csInf.{u_1} {α : Type u_1} [ConditionallyCompleteLattice α] {s : Set α} {a : α} (h₁ : s.Nonempty)
+  (h₂ : ∀ b ∈ s, a ≤ b) : a ≤ sInf s
+csInf_le.{u_1} {α : Type u_1} [ConditionallyCompleteLattice α] {s : Set α} {a : α} (h₁ : BddBelow s) (h₂ : a ∈ s) :
+  sInf s ≤ a
+div_le_div_iff₀.{u_3} {G₀ : Type u_3} [CommGroupWithZero G₀] [PartialOrder G₀] [PosMulReflectLT G₀] {a b c d : G₀}
+  (hb : 0 < b) (hd : 0 < d) : a / b ≤ c / d ↔ a * d ≤ c * b
+Fintype.equivFin.{u_4} (α : Type u_4) [Fintype α] : α ≃ Fin (Fintype.card α)
+Pi.Lex.{u_1, u_2} {ι : Type u_1} {β : ι → Type u_2} (r : ι → ι → Prop) (s : {i : ι} → β i → β i → Prop)
+  (x y : (i : ι) → β i) : Prop
+toLex_inj.{u_1} {α : Type u_1} {a b : α} : toLex a = toLex b ↔ a = b
+Finset.single_le_sum.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [PartialOrder N] [IsOrderedAddMonoid N]
+  {f : ι → N} {s : Finset ι} (hf : ∀ i ∈ s, 0 ≤ f i) {a : ι} (h : a ∈ s) : f a ≤ ∑ x ∈ s, f x
+Finset.sum_image.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] {s : Finset κ} {g : κ → ι} :
+  (∀ x ∈ s, ∀ y ∈ s, g x = g y → x = y) → ∑ x ∈ Finset.image g s, f x = ∑ x ∈ s, f (g x)
+Finset.sum_le_sum_of_subset.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [PartialOrder M]
+  [IsOrderedAddMonoid M] [CanonicallyOrderedAdd M] {f : ι → M} {s t : Finset ι} (h : s ⊆ t) :
+  ∑ x ∈ s, f x ≤ ∑ x ∈ t, f x
+Finset.sum_sdiff.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] (h : s₁ ⊆ s₂) : ∑ x ∈ s₂ \ s₁, f x + ∑ x ∈ s₁, f x = ∑ x ∈ s₂, f x
+Finset.card_sdiff_add_card_eq_card.{u_1} {α : Type u_1} [DecidableEq α] {s t : Finset α} (h : s ⊆ t) :
+  (t \ s).card + s.card = t.card
+Finset.card_insert_of_not_mem.{u_1} {α : Type u_1} {s : Finset α} {a : α} [DecidableEq α] (h : a ∉ s) :
+  (insert a s).card = s.card + 1
+Finset.card_lt_card.{u_1} {α : Type u_1} {s t : Finset α} (h : s ⊂ t) : s.card < t.card
+Set.BijOn.image_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {t : Set β} {f : α → β} (h : Set.BijOn f s t) :
+  f '' s = t
+add_nsmul.{u_2} {M : Type u_2} [AddMonoid M] (a : M) (m n : ℕ) : (m + n) • a = m • a + n • a
+add_zsmul.{u_3} {G : Type u_3} [AddGroup G] (a : G) (m n : ℤ) : (m + n) • a = m • a + n • a
+sub_zsmul.{u_3} {G : Type u_3} [AddGroup G] (a : G) (m n : ℤ) : (m - n) • a = m • a + -(n • a)
+natCast_zsmul.{u_1} {G : Type u_1} [SubNegMonoid G] (a : G) (n : ℕ) : ↑n • a = n • a
+Int.toNat_of_nonneg {a : ℤ} (h : 0 ≤ a) : ↑a.toNat = a
+Nat.sub_add_cancel {n m : ℕ} (h : m ≤ n) : n - m + m = n
+Nat.sub_mul (n m k : ℕ) : (n - m) * k = n * k - m * k
+Nat.cast_sub.{u} {R : Type u} [AddGroupWithOne R] {m n : ℕ} (h : m ≤ n) : ↑(n - m) = ↑n - ↑m
+protected def Pi.Lex.{u_1, u_2} : {ι : Type u_1} →
+  {β : ι → Type u_2} → (ι → ι → Prop) → ({i : ι} → β i → β i → Prop) → ((i : ι) → β i) → ((i : ι) → β i) → Prop :=
+fun {ι : Type u_1} {β : ι → Type u_2} (r : ι → ι → Prop) (s : {i : ι} → β i → β i → Prop) (x y : (i : ι) → β i) =>
+  ∃ (i : ι), (∀ (j : ι), r j i → x j = y j) ∧ s (x i) (y i)
+QuotientAddGroup.map.{u, v} {G : Type u} [AddGroup G] (N : AddSubgroup G) [nN : N.Normal] {H : Type v} [AddGroup H]
+  (M : AddSubgroup H) [M.Normal] (f : G →+ H) (h : N ≤ AddSubgroup.comap f M) : G ⧸ N →+ H ⧸ M
+Finset.image_add.{u_1, u_2, u_3} {F : Type u_1} {α : Type u_2} {β : Type u_3} [DecidableEq α] [Add α] [Add β]
+  [FunLike F α β] [AddHomClass F α β] (f : F) {s t : Finset α} [DecidableEq β] :
+  Finset.image (⇑f) (s + t) = Finset.image (⇑f) s + Finset.image (⇑f) t
+Finset.image_image₂_distrib.{u_1, u_2, u_3, u_4, u_5, u_7} {α : Type u_1} {α' : Type u_2} {β : Type u_3} {β' : Type u_4}
+  {γ : Type u_5} {δ : Type u_7} [DecidableEq α'] [DecidableEq β'] [DecidableEq γ] {f : α → β → γ} {s : Finset α}
+  {t : Finset β} [DecidableEq δ] {g : γ → δ} {f' : α' → β' → δ} {g₁ : α → α'} {g₂ : β → β'}
+  (h_distrib : ∀ (a : α) (b : β), g (f a b) = f' (g₁ a) (g₂ b)) :
+  Finset.image g (Finset.image₂ f s t) = Finset.image₂ f' (Finset.image g₁ s) (Finset.image g₂ t)
+EuclideanSpace.norm_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x : EuclideanSpace 𝕜 n) :
+  ‖x‖ = √(∑ i : n, ‖x i‖ ^ 2)
+norm_add_le.{u_5} {E : Type u_5} [SeminormedAddGroup E] (a b : E) : ‖a + b‖ ≤ ‖a‖ + ‖b‖
+Real.sqrt_nonneg (x : ℝ) : 0 ≤ √x
+AddSubgroup.closure_le.{u_1} {G : Type u_1} [AddGroup G] (K : AddSubgroup G) {k : Set G} :
+  AddSubgroup.closure k ≤ K ↔ k ⊆ ↑K
+Submodule.span_mono.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M] {s t : Set M}
+  (h : s ⊆ t) : Submodule.span R s ≤ Submodule.span R t
+Submodule.subset_span.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M] {s : Set M} :
+  s ⊆ ↑(Submodule.span R s)
+Submodule.span_le.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M] {s : Set M}
+  {p : Submodule R M} : Submodule.span R s ≤ p ↔ s ⊆ ↑p
+Module.finrank.{u_1, u_2} (R : Type u_1) (M : Type u_2) [Semiring R] [AddCommMonoid M] [Module R M] : ℕ
+Nat.le_ceil.{u_1} {R : Type u_1} [Semiring R] [LinearOrder R] [FloorSemiring R] (a : R) : a ≤ ↑⌈a⌉₊
+div_le_iff₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] [PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀} (hc : 0 < c) :
+  b / c ≤ a ↔ b ≤ a * c
+inv_smul_smul₀.{u_4, u_5} {α : Type u_4} {β : Type u_5} [GroupWithZero α] [MulAction α β] {a : α} (ha : a ≠ 0) (x : β) :
+  a⁻¹ • a • x = x
+ZMod.natCast_zmod_val {n : ℕ} [NeZero n] (a : ZMod n) : ↑a.val = a
+Finset.card_le_card_of_surjOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β)
+  (hf : Set.SurjOn f ↑s ↑t) : t.card ≤ s.card
+Fin.sum_univ_four.{u_2} {M : Type u_2} [AddCommMonoid M] (f : Fin 4 → M) : ∑ i : Fin 4, f i = f 0 + f 1 + f 2 + f 3
+Submodule.mem_span_singleton.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M]
+  {x y : M} : x ∈ Submodule.span R {y} ↔ ∃ (a : R), a • y = x
+finrank_span_singleton.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V] {v : V}
+  (hv : v ≠ 0) : Module.finrank K ↥(Submodule.span K {v}) = 1
+Equiv.sum_comp.{u_6, u_7, u_8} {ι : Type u_6} {κ : Type u_7} {α : Type u_8} [Fintype ι] [Fintype κ] [AddCommMonoid α]
+  (e : ι ≃ κ) (g : κ → α) : ∑ i : ι, g (e i) = ∑ i : κ, g i
+Filter.le_liminf_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} [ConditionallyCompleteLinearOrder β] {f : Filter α}
+  {u : α → β} {x : β} (h₁ : Filter.IsCoboundedUnder (fun (x1 x2 : β) => x1 ≥ x2) f u := by isBoundedDefault)
+  (h₂ : Filter.IsBoundedUnder (fun (x1 x2 : β) => x1 ≥ x2) f u := by isBoundedDefault) :
+  x ≤ Filter.liminf u f ↔ ∀ y < x, ∀ᶠ (a : α) in f, y < u a
+Asymptotics.isBigO_iff.{u_1, u_3, u_4} {α : Type u_1} {E : Type u_3} {F : Type u_4} [Norm E] [Norm F] {f : α → E}
+  {g : α → F} {l : Filter α} : f =O[l] g ↔ ∃ (c : ℝ), ∀ᶠ (x : α) in l, ‖f x‖ ≤ c * ‖g x‖
+Nat.lt_ceil.{u_2} {α : Type u_2} [Semiring α] [LinearOrder α] [FloorSemiring α] {a : α} {n : ℕ} : n < ⌈a⌉₊ ↔ ↑n < a
+Finset.card_image₂_le.{u_1, u_3, u_5} {α : Type u_1} {β : Type u_3} {γ : Type u_5} [DecidableEq γ] (f : α → β → γ)
+  (s : Finset α) (t : Finset β) : (Finset.image₂ f s t).card ≤ s.card * t.card
+AddSubgroup.nsmul_index_mem.{u_6} {G : Type u_6} [AddGroup G] (H : AddSubgroup G) [H.Normal] (g : G) : H.index • g ∈ H
+Module.finBasis.{u, v} (R : Type u) (M : Type v) [Semiring R] [StrongRankCondition R] [AddCommMonoid M] [Module R M]
+  [Module.Free R M] [Module.Finite R M] : Basis (Fin (Module.finrank R M)) R M
+ZMod.intCast_zmod_eq_zero_iff_dvd (a : ℤ) (b : ℕ) : ↑a = 0 ↔ ↑b ∣ a
+QuotientAddGroup.lift_surjective_of_surjective.{u, x} {G : Type u} [AddGroup G] (N : AddSubgroup G) [nN : N.Normal]
+  {M : Type x} [AddMonoid M] (φ : G →+ M) (hφ : Function.Surjective ⇑φ) (HN : N ≤ φ.ker) :
+  Function.Surjective ⇑(QuotientAddGroup.lift N φ HN)
+Nat.card_fun.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Finite α] : Nat.card (α → β) = Nat.card β ^ Nat.card α
+Finset.card_sigma.{u_3, u_6} {α : Type u_3} {σ : α → Type u_6} (s : Finset α) (t : (a : α) → Finset (σ a)) :
+  (s.sigma t).card = ∑ a ∈ s, (t a).card
+Finset.preimage.{u, v} {α : Type u} {β : Type v} (s : Finset β) (f : α → β) (hf : Set.InjOn f (f ⁻¹' ↑s)) : Finset α
+Finset.card_bij.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (i : (a : α) → a ∈ s → β)
+  (hi : ∀ (a : α) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : α) (ha₁ : a₁ ∈ s) (a₂ : α) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ (a : α) (ha : a ∈ s), i a ha = b) : s.card = t.card
+QuotientAddGroup.quotientQuotientEquivQuotient.{u} {G : Type u} [AddGroup G] (N : AddSubgroup G) [nN : N.Normal]
+  (M : AddSubgroup G) [nM : M.Normal] (h : N ≤ M) : (G ⧸ N) ⧸ AddSubgroup.map (QuotientAddGroup.mk' N) M ≃+ G ⧸ M
+Basis.sum_repr.{u_1, u_3, u_6} {ι : Type u_1} {R : Type u_3} {M : Type u_6} [Semiring R] [AddCommMonoid M] [Module R M]
+  [Fintype ι] (b : Basis ι R M) (u : M) : ∑ i : ι, (b.repr u) i • b i = u
+Basis.repr_sum_self.{u_1, u_3, u_6} {ι : Type u_1} {R : Type u_3} {M : Type u_6} [Semiring R] [AddCommMonoid M]
+  [Module R M] [Fintype ι] (b : Basis ι R M) (c : ι → R) : ⇑(b.repr (∑ i : ι, c i • b i)) = c
+Rat.cast_def.{u_1} {K : Type u_1} [DivisionRing K] (q : ℚ) : ↑q = ↑q.num / ↑q.den
+Finset.dvd_prod_of_mem.{u_3, u_4} {α : Type u_3} {β : Type u_4} [CommMonoid β] (f : α → β) {a : α} {s : Finset α}
+  (ha : a ∈ s) : f a ∣ ∏ i ∈ s, f i
+ContinuousLinearMap.continuous_det.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type v} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] [CompleteSpace 𝕜] : Continuous fun (f : E →L[𝕜] E) => f.det
+AddSubgroup.index_eq_natAbs_det.{u_1, u_2} {E : Type u_1} [AddCommGroup E] {ι : Type u_2} [DecidableEq ι] [Fintype ι]
+  (bE : Basis ι ℤ E) (N : AddSubgroup E) (bN : Basis ι ℤ ↥N) : N.index = (bE.det fun (x : ι) => ↑(bN x)).natAbs
+ZSpan.setFinite_inter.{u_1, u_2} {E : Type u_1} {ι : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (b : Basis ι ℝ E) [ProperSpace E] [Finite ι] {s : Set E} (hs : Bornology.IsBounded s) :
+  (s ∩ ↑(Submodule.span ℤ (Set.range ⇑b))).Finite
+Submodule.smithNormalForm.{u_1, u_2, u_3} {ι : Type u_1} {R : Type u_2} [CommRing R] {M : Type u_3} [AddCommGroup M]
+  [Module R M] [IsDomain R] [IsPrincipalIdealRing R] [Finite ι] (b : Basis ι R M) (N : Submodule R M) :
+  (n : ℕ) × Basis.SmithNormalForm N ι n
+LinearMap.det_toMatrix.{u_2, u_4, u_5} {M : Type u_2} [AddCommGroup M] {ι : Type u_4} [DecidableEq ι] [Fintype ι]
+  {A : Type u_5} [CommRing A] [Module A M] (b : Basis ι A M) (f : M →ₗ[A] M) :
+  ((LinearMap.toMatrix b b) f).det = LinearMap.det f
+norm_sub_sq_real.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) :
+  ‖x - y‖ ^ 2 = ‖x‖ ^ 2 - 2 * inner x y + ‖y‖ ^ 2
+intermediate_value_Icc'.{u, u_1} {α : Type u} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α]
+  [OrderTopology α] [DenselyOrdered α] {δ : Type u_1} [LinearOrder δ] [TopologicalSpace δ] [OrderClosedTopology δ]
+  {a b : α} (hab : a ≤ b) {f : α → δ} (hf : ContinuousOn f (Set.Icc a b)) : Set.Icc (f b) (f a) ⊆ f '' Set.Icc a b
+Rat.denseRange_cast.{u_1} {𝕜 : Type u_1} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜]
+  [OrderTopology 𝕜] [Archimedean 𝕜] : DenseRange Rat.cast
+DenseRange.piMap.{u_5, u_6, u_7} {ι : Type u_5} {X : ι → Type u_6} {Y : ι → Type u_7} [(i : ι) → TopologicalSpace (Y i)]
+  {f : (i : ι) → X i → Y i} (hf : ∀ (i : ι), DenseRange (f i)) : DenseRange (Pi.map f)
+Matrix.det_smul.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (A : Matrix n n R)
+  (c : R) : (c • A).det = c ^ Fintype.card n * A.det
+Matrix.det_diagonal.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] {d : n → R} :
+  (Matrix.diagonal d).det = ∏ i : n, d i
+LinearMap.det_smul.{u_2, u_5} {M : Type u_2} [AddCommGroup M] {A : Type u_5} [CommRing A] [Module A M] [Module.Free A M]
+  (c : A) (f : M →ₗ[A] M) : LinearMap.det (c • f) = c ^ Module.finrank A M * LinearMap.det f
+LinearIndependent.iff_fractionRing.{u_3, u_4, u_5, u_6} (R : Type u_3) (K : Type u_4) [CommRing R] [CommRing K]
+  [Algebra R K] [IsFractionRing R K] {V : Type u_5} [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
+  {ι : Type u_6} {b : ι → V} : LinearIndependent R b ↔ LinearIndependent K b
+LinearMap.quotKerEquivRange.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {M₂ : Type u_3} [Ring R] [AddCommGroup M]
+  [AddCommGroup M₂] [Module R M] [Module R M₂] (f : M →ₗ[R] M₂) : (M ⧸ LinearMap.ker f) ≃ₗ[R] ↥(LinearMap.range f)
+Submodule.finrank_quotient_add_finrank.{u, u_1} {R : Type u_1} {M : Type u} [Ring R] [AddCommGroup M] [Module R M]
+  [HasRankNullity.{u, u_1} R] [StrongRankCondition R] [Module.Finite R M] (N : Submodule R M) :
+  Module.finrank R (M ⧸ N) + Module.finrank R ↥N = Module.finrank R M
+Submodule.orthogonalProjection_norm_le.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : ‖K.orthogonalProjection‖ ≤ 1
+Submodule.orthogonalProjection_mem_subspace_eq_self.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {K : Submodule 𝕜 E} [K.HasOrthogonalProjection] (v : ↥K) :
+  K.orthogonalProjection ↑v = v
+Basis.span.{u_1, u_3, u_5} {ι : Type u_1} {R : Type u_3} {M : Type u_5} [Semiring R] [AddCommMonoid M] [Module R M]
+  {v : ι → M} (hli : LinearIndependent R v) : Basis ι R ↥(Submodule.span R (Set.range v))
+Basis.span_apply.{u_1, u_3, u_5} {ι : Type u_1} {R : Type u_3} {M : Type u_5} [Semiring R] [AddCommMonoid M]
+  [Module R M] {v : ι → M} (hli : LinearIndependent R v) (i : ι) : ↑((Basis.span hli) i) = v i
+abs_sub_round.{u_2} {α : Type u_2} [Field α] [LinearOrder α] [IsStrictOrderedRing α] [FloorRing α] (x : α) :
+  |x - ↑(round x)| ≤ 1 / 2
+norm_add_sq_eq_norm_sq_add_norm_sq_real.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
+  {x y : F} (h : inner x y = 0) : ‖x + y‖ * ‖x + y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖
+one_add_mul_self_lt_rpow_one_add {s : ℝ} (hs : -1 ≤ s) (hs' : s ≠ 0) {p : ℝ} (hp : 1 < p) : 1 + p * s < (1 + s) ^ p
+Real.rpow_inv_natCast_pow {x : ℝ} {n : ℕ} (hx : 0 ≤ x) (hn : n ≠ 0) : (x ^ (↑n)⁻¹) ^ n = x
+Filter.Tendsto.finset_sup'_nhds_apply.{u_1, u_3, u_4} {L : Type u_1} [TopologicalSpace L] {ι : Type u_3} {α : Type u_4}
+  {s : Finset ι} {f : ι → α → L} {l : Filter α} {g : ι → L} [SemilatticeSup L] [ContinuousSup L] (hne : s.Nonempty)
+  (hs : ∀ i ∈ s, Filter.Tendsto (f i) l (nhds (g i))) :
+  Filter.Tendsto (fun (a : α) => s.sup' hne fun (x : ι) => f x a) l (nhds (s.sup' hne g))
+Finset.exists_mem_eq_sup'.{u_2, u_5} {α : Type u_2} {ι : Type u_5} [LinearOrder α] {s : Finset ι} (H : s.Nonempty)
+  (f : ι → α) : ∃ i ∈ s, s.sup' H f = f i
+Real.rpow_mul {x : ℝ} (hx : 0 ≤ x) (y z : ℝ) : x ^ (y * z) = (x ^ y) ^ z
+QuotientAddGroup.kerLift_injective.{u, v} {G : Type u} [AddGroup G] {H : Type v} [AddGroup H] (φ : G →+ H) :
+  Function.Injective ⇑(QuotientAddGroup.kerLift φ)
+Finset.equivFin.{u_1} {α : Type u_1} (s : Finset α) : { x : α // x ∈ s } ≃ Fin s.card
+AddSubgroup.map_top_of_surjective.{u_1, u_5} {G : Type u_1} [AddGroup G] {N : Type u_5} [AddGroup N] (f : G →+ N)
+  (h : Function.Surjective ⇑f) : AddSubgroup.map f ⊤ = ⊤
+Module.finrank_prod.{u, v, v'} {R : Type u} {M : Type v} {M' : Type v'} [Semiring R] [AddCommMonoid M]
+  [AddCommMonoid M'] [Module R M] [Module R M'] [StrongRankCondition R] [Module.Free R M] [Module.Free R M']
+  [Module.Finite R M] [Module.Finite R M'] : Module.finrank R (M × M') = Module.finrank R M + Module.finrank R M'
+Module.finrank_pi.{u, v} (R : Type u) [Semiring R] [StrongRankCondition R] {ι : Type v} [Fintype ι] :
+  Module.finrank R (ι → R) = Fintype.card ι
+IsCompact.inter_iInter_nonempty.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (t : ι → Set X) (htc : ∀ (i : ι), IsClosed (t i)) (hst : ∀ (u : Finset ι), (s ∩ ⋂ i ∈ u, t i).Nonempty) :
+  (s ∩ ⋂ (i : ι), t i).Nonempty
+LinearIndependent.iff_fractionRing.{u_3, u_4, u_5, u_6} (R : Type u_3) (K : Type u_4) [CommRing R] [CommRing K]
+  [Algebra R K] [IsFractionRing R K] {V : Type u_5} [AddCommGroup V] [Module R V] [Module K V] [IsScalarTower R K V]
+  {ι : Type u_6} {b : ι → V} : LinearIndependent R b ↔ LinearIndependent K b
+add_pow_char_of_commute.{u_1} {R : Type u_1} [Semiring R] {x y : R} (p : ℕ) [hp : Fact (Nat.Prime p)] [CharP R p]
+  (h : Commute x y) : (x + y) ^ p = x ^ p + y ^ p
+Sym.card_sym_eq_choose.{u_2} {α : Type u_2} [Fintype α] (k : ℕ) [Fintype (Sym α k)] :
+  Fintype.card (Sym α k) = (Fintype.card α + k - 1).choose k
+Nat.choose_pos {n k : ℕ} : k ≤ n → 0 < n.choose k
+Nat.lt_ceil.{u_2} {α : Type u_2} [Semiring α] [LinearOrder α] [FloorSemiring α] {a : α} {n : ℕ} : n < ⌈a⌉₊ ↔ ↑n < a
+Nat.eq_of_dvd_of_lt_two_mul {a b : ℕ} (ha : a ≠ 0) (hdvd : b ∣ a) (hlt : a < 2 * b) : a = b
+Finset.card_biUnion_le_card_mul.{u_1, u_3} {ι : Type u_1} {β : Type u_3} [DecidableEq β] (s : Finset ι)
+  (f : ι → Finset β) (n : ℕ) (h : ∀ a ∈ s, (f a).card ≤ n) : (s.biUnion f).card ≤ s.card * n
+AddSubgroup.mem_zmultiples_iff.{u_1} {G : Type u_1} [AddGroup G] {g h : G} :
+  h ∈ AddSubgroup.zmultiples g ↔ ∃ (k : ℤ), k • g = h
+Int.exists_greatest_of_bdd {P : ℤ → Prop} (Hbdd : ∃ (b : ℤ), ∀ (z : ℤ), P z → z ≤ b) (Hinh : ∃ (z : ℤ), P z) :
+  ∃ (ub : ℤ), P ub ∧ ∀ (z : ℤ), P z → z ≤ ub
+Int.card_Ico (a b : ℤ) : (Finset.Ico a b).card = (b - a).toNat
+Int.card_Icc (a b : ℤ) : (Finset.Icc a b).card = (b + 1 - a).toNat
+Finset.Ico_union_Ico_eq_Ico.{u_2} {α : Type u_2} [LinearOrder α] [LocallyFiniteOrder α] {a b c : α} (hab : a ≤ b)
+  (hbc : b ≤ c) : Finset.Ico a b ∪ Finset.Ico b c = Finset.Ico a c
+Finset.sum_eq_single_of_mem.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M}
+  (a : ι) (h : a ∈ s) (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) : ∑ x ∈ s, f x = f a
+Finset.sum_le_sum_of_subset_of_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [PartialOrder N]
+  [IsOrderedAddMonoid N] {f : ι → N} {s t : Finset ι} (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → 0 ≤ f i) :
+  ∑ i ∈ s, f i ≤ ∑ i ∈ t, f i
+accPt_iff_nhds.{u} {X : Type u} [TopologicalSpace X] {x : X} {C : Set X} :
+  AccPt x (Filter.principal C) ↔ ∀ U ∈ nhds x, ∃ y ∈ U ∩ C, y ≠ x
+derivedSet_mono.{u_1} {X : Type u_1} [TopologicalSpace X] (A B : Set X) (h : A ⊆ B) : derivedSet A ⊆ derivedSet B
+isClosed_iff_derivedSet_subset.{u_1} {X : Type u_1} [TopologicalSpace X] (A : Set X) : IsClosed A ↔ derivedSet A ⊆ A
+mem_closure_iff_nhds.{u} {X : Type u} [TopologicalSpace X] {x : X} {s : Set X} :
+  x ∈ closure s ↔ ∀ t ∈ nhds x, (t ∩ s).Nonempty
+continuous_iff_lower_upperSemicontinuous.{u_1, u_3} {α : Type u_1} [TopologicalSpace α] {γ : Type u_3} [LinearOrder γ]
+  [TopologicalSpace γ] [OrderTopology γ] {f : α → γ} : Continuous f ↔ LowerSemicontinuous f ∧ UpperSemicontinuous f
+Subspace.biUnion_ne_univ_of_top_nmem.{u_1, u_2} {k : Type u_1} {E : Type u_2} [DivisionRing k] [Infinite k]
+  [AddCommGroup E] [Module k E] {s : Finset (Subspace k E)} (hs : ⊤ ∉ s) : ⋃ p ∈ s, ↑p ≠ Set.univ
+IsCompact.elim_finite_subcover_image.{u, u_1} {X : Type u} {ι : Type u_1} [TopologicalSpace X] {s : Set X} {b : Set ι}
+  {c : ι → Set X} (hs : IsCompact s) (hc₁ : ∀ i ∈ b, IsOpen (c i)) (hc₂ : s ⊆ ⋃ i ∈ b, c i) :
+  ∃ b' ⊆ b, b'.Finite ∧ s ⊆ ⋃ i ∈ b', c i
+AddCommGroup.finite_of_fg_torsion.{u} (G : Type u) [AddCommGroup G] [hG' : AddGroup.FG G] (hG : AddMonoid.IsTorsion G) :
+  Finite G
+Encodable.encodek.{u_1} {α : Type u_1} [self : Encodable α] (a : α) : Encodable.decode (Encodable.encode a) = some a
+Nat.find_spec {p : ℕ → Prop} [DecidablePred p] (H : ∃ (n : ℕ), p n) : p (Nat.find H)
+Submodule.finrank_sup_add_finrank_inf_eq.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  (s t : Submodule K V) [FiniteDimensional K ↥s] [FiniteDimensional K ↥t] :
+  Module.finrank K ↥(s ⊔ t) + Module.finrank K ↥(s ⊓ t) = Module.finrank K ↥s + Module.finrank K ↥t
+derivedSet_union.{u_1} {X : Type u_1} [TopologicalSpace X] (A B : Set X) :
+  derivedSet (A ∪ B) = derivedSet A ∪ derivedSet B
+closure_union.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} : closure (s ∪ t) = closure s ∪ closure t
+csInf_le.{u_1} {α : Type u_1} [ConditionallyCompleteLattice α] {s : Set α} {a : α} (h₁ : BddBelow s) (h₂ : a ∈ s) :
+  sInf s ≤ a
+Nat.sub_sub_self {n m : ℕ} (h : m ≤ n) : n - (n - m) = m
+Module.projective_lifting_property.{u_1, u_2, u_3, u_4} {R : Type u_1} [Semiring R] {P : Type u_2} [AddCommMonoid P]
+  [Module R P] {M : Type u_3} [AddCommMonoid M] [Module R M] {N : Type u_4} [AddCommMonoid N] [Module R N]
+  [h : Module.Projective R P] (f : M →ₗ[R] N) (g : P →ₗ[R] N) (hf : Function.Surjective ⇑f) :
+  ∃ (h : P →ₗ[R] M), f ∘ₗ h = g
+IsCompact.induction_on.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsCompact s) {p : Set X → Prop}
+  (he : p ∅) (hmono : ∀ ⦃s t : Set X⦄, s ⊆ t → p t → p s) (hunion : ∀ ⦃s t : Set X⦄, p s → p t → p (s ∪ t))
+  (hnhds : ∀ x ∈ s, ∃ t ∈ nhdsWithin x s, p t) : p s
+Metric.continuousOn_iff'.{u, v} {α : Type u} {β : Type v} [PseudoMetricSpace α] [TopologicalSpace β] {f : β → α}
+  {s : Set β} : ContinuousOn f s ↔ ∀ b ∈ s, ∀ ε > 0, ∀ᶠ (x : β) in nhdsWithin b s, dist (f x) (f b) < ε
+Metric.hausdorffDist_le_of_mem_dist.{u} {α : Type u} [PseudoMetricSpace α] {s t : Set α} {r : ℝ} (hr : 0 ≤ r)
+  (H1 : ∀ x ∈ s, ∃ y ∈ t, dist x y ≤ r) (H2 : ∀ x ∈ t, ∃ y ∈ s, dist x y ≤ r) : Metric.hausdorffDist s t ≤ r
+Submodule.disjoint_span_singleton_of_not_mem.{u_3, u_6} {K : Type u_3} {V : Type u_6} [DivisionRing K] [AddCommGroup V]
+  [Module K V] {s : Submodule K V} {x : V} (hx : x ∉ s) : Disjoint s (Submodule.span K {x})
+exists_pow_lt_of_lt_one.{u_4} {K : Type u_4} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
+  {x y : K} [ExistsAddOfLE K] (hx : 0 < x) (hy : y < 1) : ∃ (n : ℕ), y ^ n < x
+AddSubgroup.relindex_mul_relindex.{u_1} {G : Type u_1} [AddGroup G] (H K L : AddSubgroup G) (hHK : H ≤ K)
+  (hKL : K ≤ L) : H.relindex K * K.relindex L = H.relindex L
+Fintype.piFinset.{u_1, u_4} {α : Type u_1} [DecidableEq α] [Fintype α] {δ : α → Type u_4} (t : (a : α) → Finset (δ a)) :
+  Finset ((a : α) → δ a)
+Fintype.mem_piFinset.{u_1, u_4} {α : Type u_1} [DecidableEq α] [Fintype α] {δ : α → Type u_4}
+  {t : (a : α) → Finset (δ a)} {f : (a : α) → δ a} : f ∈ Fintype.piFinset t ↔ ∀ (a : α), f a ∈ t a
+Finset.isLeast_min'.{u_2} {α : Type u_2} [LinearOrder α] (s : Finset α) (H : s.Nonempty) : IsLeast (↑s) (s.min' H)
+Finset.exists_min_image.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] (s : Finset β) (f : β → α)
+  (h : s.Nonempty) : ∃ x ∈ s, ∀ x' ∈ s, f x ≤ f x'
+AddSubgroup.finiteIndex_iInf.{u_1, u_3} {G : Type u_1} [AddGroup G] {ι : Type u_3} [Finite ι] {f : ι → AddSubgroup G}
+  (hf : ∀ (i : ι), (f i).FiniteIndex) : (⨅ (i : ι), f i).FiniteIndex
+Finset.sum_biUnion.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] {s : Finset κ} {t : κ → Finset ι} (hs : (↑s).PairwiseDisjoint t) :
+  ∑ x ∈ s.biUnion t, f x = ∑ x ∈ s, ∑ i ∈ t x, f i
+Finset.card_sdiff_add_card_inter.{u_1} {α : Type u_1} [DecidableEq α] (s t : Finset α) :
+  (s \ t).card + (s ∩ t).card = s.card
+Lean.Expr.getUsedConstants (e : Lean.Expr) : Array Lean.Name
+Lean.ConstantInfo.value? (info : Lean.ConstantInfo) (allowOpaque : Bool := false) : Option Lean.Expr
+Lean.Environment.header (env : Lean.Environment) : Lean.EnvironmentHeader

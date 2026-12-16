@@ -1,0 +1,253 @@
+\begin{thebibliography}{10}
+
+\bibitem{AADO2020}
+Iskander Aliev, Gennadiy Averkov, Jes{\'u}s~A. De~Loera, and Timm Oertel.
+\newblock {Optimizing Sparsity over Lattices and Semigroups}, 2020.
+\newblock v1 2019-12-20, v2 2020-08-05.
+\newblock URL: \url{https://arxiv.org/pdf/1912.09763v2}, \href
+  {http://arxiv.org/abs/1912.09763v2} {\path{arXiv:1912.09763v2}}.
+
+\bibitem{AADO2022}
+Iskander Aliev, Gennadiy Averkov, Jes{\'u}s~A. De~Loera, and Timm Oertel.
+\newblock {Sparse representation of vectors in lattices and semigroups}.
+\newblock {\em Mathematical Programming}, 192:519--546, 2022.
+\newblock URL:
+  \url{https://link.springer.com/article/10.1007/s10107-021-01657-8}, \href
+  {https://doi.org/10.1007/s10107-021-01657-8}
+  {\path{doi:10.1007/s10107-021-01657-8}}.
+
+\bibitem{angel}
+Omer Angel and Yinon Spinka.
+\newblock {Pairwise optimal coupling of multiple random variables}, 2021.
+\newblock v1 2019-03-02, v2 2021-05-07.
+\newblock URL: \url{https://arxiv.org/pdf/1903.00632v2}, \href
+  {http://arxiv.org/abs/1903.00632v2} {\path{arXiv:1903.00632v2}}.
+
+\bibitem{af}
+Federico Ardila, Matthias Beck, Serkan Ho{\c s}ten, Julian Pfeifle, and Kim
+  Seashore.
+\newblock {Root polytopes and growth series of root lattices}.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 25(1):360--378, 2011.
+\newblock URL: \url{https://arxiv.org/pdf/0809.5123v1}, \href
+  {http://arxiv.org/abs/0809.5123v1} {\path{arXiv:0809.5123v1}}, \href
+  {https://doi.org/10.1137/090749293} {\path{doi:10.1137/090749293}}.
+
+\bibitem{Poly}
+Maria Axenovich, John Goldwasser, Bernard Lidick{\'y}, Ryan~R. Martin, David
+  Offner, John Talbot, and Michael Young.
+\newblock {Polychromatic Colorings on the Integers}.
+\newblock {\em Integers}, 19, 2019.
+\newblock Article A18.
+\newblock URL: \url{https://math.colgate.edu/~integers/t18/t18.pdf}, \href
+  {http://arxiv.org/abs/1704.00042v2} {\path{arXiv:1704.00042v2}}.
+
+\bibitem{corr}
+Mohammad Bavarian, Badih Ghazi, Elad Haramaty, Pritish Kamath, Ronald~L.
+  Rivest, and Madhu Sudan.
+\newblock {Optimality of Correlated Sampling Strategies}.
+\newblock {\em Theory of Computing}, 16(12):1--18, 2020.
+\newblock URL: \url{https://people.csail.mit.edu/rivest/pubs/BGHKX20.pdf},
+  \href {https://doi.org/10.4086/toc.2020.v016a012}
+  {\path{doi:10.4086/toc.2020.v016a012}}.
+
+\bibitem{bs}
+Mats Boij and Gregory~G. Smith.
+\newblock {Cones of Hilbert functions}.
+\newblock {\em International Mathematics Research Notices},
+  2015(20):10314--10338, 2015.
+\newblock URL: \url{https://arxiv.org/pdf/1404.7341v1}, \href
+  {http://arxiv.org/abs/1404.7341v1} {\path{arXiv:1404.7341v1}}, \href
+  {https://doi.org/10.1093/imrn/rnu265} {\path{doi:10.1093/imrn/rnu265}}.
+
+\bibitem{BVC}
+Maiara~F. Bollauf, Vinay~A. Vaishampayan, and Sueli I.~R. Costa.
+\newblock {On the Communication Cost of Determining an Approximate Nearest
+  Lattice Point}, 2017.
+\newblock v1 2017-01-30, v3 2017-04-26.
+\newblock URL: \url{https://arxiv.org/pdf/1701.08456v3}, \href
+  {http://arxiv.org/abs/1701.08456v3} {\path{arXiv:1701.08456v3}}.
+
+\bibitem{BJR}
+B{\'e}la Bollob{\'a}s, Svante Janson, and Oliver Riordan.
+\newblock {On covering by translates of a set}.
+\newblock {\em Random Structures \& Algorithms}, 38(1--2):33--67, 2011.
+\newblock URL: \url{https://arxiv.org/pdf/0910.3815v2}, \href
+  {http://arxiv.org/abs/0910.3815v2} {\path{arXiv:0910.3815v2}}, \href
+  {https://doi.org/10.1002/rsa.20346} {\path{doi:10.1002/rsa.20346}}.
+
+\bibitem{bro}
+Andrei~Z. Broder, Moses Charikar, Alan~M. Frieze, and Michael Mitzenmacher.
+\newblock {Min-Wise Independent Permutations}.
+\newblock {\em Journal of Computer and System Sciences}, 60:630--659, 2000.
+\newblock URL:
+  \url{https://www.eecs.harvard.edu/~michaelm/postscripts/jcss2000.pdf}, \href
+  {https://doi.org/10.1006/jcss.1999.1690} {\path{doi:10.1006/jcss.1999.1690}}.
+
+\bibitem{CGP2010}
+Yves de~Cornulier, Luc Guyot, and Wolfgang Pitsch.
+\newblock {The space of subgroups of an abelian group}.
+\newblock {\em Journal of the London Mathematical Society}, 81(3):727--746,
+  2010.
+\newblock URL: \url{https://arxiv.org/pdf/0811.1549v2}, \href
+  {http://arxiv.org/abs/0811.1549v2} {\path{arXiv:0811.1549v2}}, \href
+  {https://doi.org/10.1112/jlms/jdq016} {\path{doi:10.1112/jlms/jdq016}}.
+
+\bibitem{elek}
+G{\'a}bor Elek.
+\newblock {Parameter testing in bounded degree graphs of subexponential
+  growth}.
+\newblock {\em Random Structures \& Algorithms}, 37(2):248--270, 2010.
+\newblock URL: \url{https://arxiv.org/pdf/0711.2800v3}, \href
+  {http://arxiv.org/abs/0711.2800v3} {\path{arXiv:0711.2800v3}}, \href
+  {https://doi.org/10.1002/rsa.20308} {\path{doi:10.1002/rsa.20308}}.
+
+\bibitem{em}
+Shalom Eliahou and Eshita Mazumdar.
+\newblock {Iterated sumsets and Hilbert functions}.
+\newblock {\em Journal of Algebra}, 593:274--294, 2022.
+\newblock URL: \url{https://arxiv.org/pdf/2006.08998v3}, \href
+  {http://arxiv.org/abs/2006.08998v3} {\path{arXiv:2006.08998v3}}, \href
+  {https://doi.org/10.1016/j.jalgebra.2021.11.019}
+  {\path{doi:10.1016/j.jalgebra.2021.11.019}}.
+
+\bibitem{fkk}
+G{\'a}bor Fejes~T{\'o}th, Greg Kuperberg, and W{\l}odzimierz Kuperberg.
+\newblock {Highly saturated packings and reduced coverings}.
+\newblock {\em Monatshefte f{\"u}r Mathematik}, 125:127--145, 1998.
+\newblock URL: \url{https://arxiv.org/pdf/math/9511225v1}, \href
+  {http://arxiv.org/abs/math/9511225v1} {\path{arXiv:math/9511225v1}}, \href
+  {https://doi.org/10.1007/BF01332823} {\path{doi:10.1007/BF01332823}}.
+
+\bibitem{FKS}
+N{\'o}ra Frankl, Andrey Kupavskii, and Arsenii Sagdeev.
+\newblock {Solution to a conjecture of Schmidt and Tuller on one-dimensional
+  packings and coverings}.
+\newblock {\em Proceedings of the American Mathematical Society},
+  151(6):2353--2362, 2023.
+\newblock URL: \url{https://arxiv.org/pdf/2203.03873v2}, \href
+  {http://arxiv.org/abs/2203.03873v2} {\path{arXiv:2203.03873v2}}, \href
+  {https://doi.org/10.1090/proc/16254} {\path{doi:10.1090/proc/16254}}.
+
+\bibitem{Fujita2026}
+Yuki Fujita.
+\newblock The worst covering density of a five-point subset of the integers.
+\newblock Preprint and computational/formal verification archive, version
+  1.0.0, 2026.
+\newblock URL:
+  \url{https://github.com/Fuji123-INIAD/five-point-covering-density/tree/e3b361a581bd9d0bf44e53a8733bf1d6bcbe7ec2},
+  \href {https://doi.org/10.5281/zenodo.25030967}
+  {\path{doi:10.5281/zenodo.25030967}}.
+
+\bibitem{hkno}
+Avinatan Hassidim, Jonathan~A. Kelner, Huy~N. Nguyen, and Krzysztof Onak.
+\newblock {Local Graph Partitions for Approximation and Testing}.
+\newblock In {\em IEEE Symposium on Foundations of Computer Science}, pages
+  22--31, 2009.
+\newblock URL:
+  \url{https://onak.pl/download/publications/Hassidim_et_al-local_graph_partitions.pdf},
+  \href {https://doi.org/10.1109/FOCS.2009.77}
+  {\path{doi:10.1109/FOCS.2009.77}}.
+
+\bibitem{Henk}
+Martin Henk.
+\newblock {Successive Minima and Lattice Points}, 2002.
+\newblock 2002-04-12.
+\newblock URL: \url{https://arxiv.org/pdf/math/0204158v1}, \href
+  {http://arxiv.org/abs/math/0204158v1} {\path{arXiv:math/0204158v1}}.
+
+\bibitem{HK16}
+Peter Horak and Dongryul Kim.
+\newblock {Algebraic Method in Tilings}, 2016.
+\newblock 2016-02-29.
+\newblock URL: \url{https://arxiv.org/pdf/1603.00051v1}, \href
+  {http://arxiv.org/abs/1603.00051v1} {\path{arXiv:1603.00051v1}}.
+
+\bibitem{HK18}
+Peter Horak and Dongryul Kim.
+\newblock {50 Years of the Golomb--Welch Conjecture}.
+\newblock {\em IEEE Transactions on Information Theory}, 64:3048--3061, 2018.
+\newblock URL: \url{https://arxiv.org/pdf/1706.03589v3}, \href
+  {http://arxiv.org/abs/1706.03589v3} {\path{arXiv:1706.03589v3}}, \href
+  {https://doi.org/10.1109/TIT.2017.2786675}
+  {\path{doi:10.1109/TIT.2017.2786675}}.
+
+\bibitem{H19}
+Jia Huang.
+\newblock {Domination ratio of integer distance digraphs}.
+\newblock {\em Discrete Applied Mathematics}, 262:104--115, 2019.
+\newblock URL: \url{https://arxiv.org/pdf/1903.01844v1}, \href
+  {http://arxiv.org/abs/1903.01844v1} {\path{arXiv:1903.01844v1}}, \href
+  {https://doi.org/10.1016/j.dam.2019.03.001}
+  {\path{doi:10.1016/j.dam.2019.03.001}}.
+
+\bibitem{H22}
+Jia Huang.
+\newblock {Domination ratio of a family of integer distance digraphs with
+  arbitrary degree}.
+\newblock {\em Discrete Applied Mathematics}, 317:1--9, 2022.
+\newblock URL: \url{https://arxiv.org/pdf/2204.02913v1}, \href
+  {http://arxiv.org/abs/2204.02913v1} {\path{arXiv:2204.02913v1}}, \href
+  {https://doi.org/10.1016/j.dam.2022.04.011}
+  {\path{doi:10.1016/j.dam.2022.04.011}}.
+
+\bibitem{LLS}
+J.~C. Lagarias, H.~W. Lenstra, Jr., and C.~P. Schnorr.
+\newblock {Korkin-Zolotarev bases and successive minima of a lattice and its
+  reciprocal lattice}.
+\newblock {\em Combinatorica}, 10(4):333--348, 1990.
+\newblock URL:
+  \url{https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1990g/art.pdf},
+  \href {https://doi.org/10.1007/BF02128669} {\path{doi:10.1007/BF02128669}}.
+
+\bibitem{Malikiosis}
+Romanos-Diogenes Malikiosis.
+\newblock {A Discrete Analogue for Minkowski's Second Theorem on Successive
+  Minima}, 2010.
+\newblock manuscript 2009-07-05, v1 2010-01-21.
+\newblock URL: \url{https://arxiv.org/pdf/1001.3729v1}, \href
+  {http://arxiv.org/abs/1001.3729v1} {\path{arXiv:1001.3729v1}}, \href
+  {https://doi.org/10.1515/advgeom-2012-0002}
+  {\path{doi:10.1515/advgeom-2012-0002}}.
+
+\bibitem{nr}
+Melvyn~B. Nathanson and Imre~Z. Ruzsa.
+\newblock {Polynomial growth of sumsets in abelian semigroups}.
+\newblock {\em Journal de Th{\'e}orie des Nombres de Bordeaux}, 14(2):553--560,
+  2002.
+\newblock URL: \url{https://arxiv.org/pdf/math/0204052v1}, \href
+  {http://arxiv.org/abs/math/0204052v1} {\path{arXiv:math/0204052v1}}, \href
+  {https://doi.org/10.5802/jtnb.374} {\path{doi:10.5802/jtnb.374}}.
+
+\bibitem{STorma2024}
+Ville Salo and Ilkka T{\"o}rm{\"a}.
+\newblock {Finding codes on infinite grids automatically}.
+\newblock {\em Fundamenta Informaticae}, 191(3--4):331--349, 2024.
+\newblock URL: \url{https://arxiv.org/pdf/2303.00557v4}, \href
+  {http://arxiv.org/abs/2303.00557v4} {\path{arXiv:2303.00557v4}}, \href
+  {https://doi.org/10.46298/fi.11012} {\path{doi:10.46298/fi.11012}}.
+
+\bibitem{Schmidt2003}
+Wolfgang~M. Schmidt.
+\newblock {Complementary Sets of Finite Sets}.
+\newblock {\em Monatshefte f{\"u}r Mathematik}, 138:61--71, 2003.
+\newblock Bibliographic reference only.
+\newblock \href {https://doi.org/10.1007/s006050300001}
+  {\path{doi:10.1007/s006050300001}}.
+
+\bibitem{SchmidtTullerI2008}
+Wolfgang~M. Schmidt and David~M. Tuller.
+\newblock {Covering and packing in $\mathbb{Z}^n$ and $\mathbb{R}^n$. I}.
+\newblock {\em Monatshefte f{\"u}r Mathematik}, 153(3):265--281, 2008.
+\newblock Bibliographic reference only.
+\newblock \href {https://doi.org/10.1007/s00605-007-0500-6}
+  {\path{doi:10.1007/s00605-007-0500-6}}.
+
+\bibitem{SchmidtTullerII2010}
+Wolfgang~M. Schmidt and David~M. Tuller.
+\newblock {Covering and packing in $\mathbb{Z}^n$ and $\mathbb{R}^n$. II}.
+\newblock {\em Monatshefte f{\"u}r Mathematik}, 160(2):195--210, 2010.
+\newblock Bibliographic reference only.
+\newblock \href {https://doi.org/10.1007/s00605-009-0099-x}
+  {\path{doi:10.1007/s00605-009-0099-x}}.
+
+\end{thebibliography}

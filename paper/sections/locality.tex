@@ -1,0 +1,264 @@
+\section{Comparing two consecutive balls}
+\label{loc:section}
+
+The elementary estimate has two ingredients. A finite covering
+problem traps the global density between two normalizations of the
+same optimum. A one-step growth estimate makes those normalizations
+close. This approach works in the presence of torsion and needs no
+geometric projection.
+
+\subsection{Finite exchange and an enlarged demand window}
+
+For a finite nonempty demand set $F\subset G$, put
+\[
+ b_S(F)=\min\{|C|:F\subset C+S\},\qquad
+ F\ominus S=\{z\in G:z+S\subset F\}.
+\]
+We abbreviate $b_S(F)$ to $b(F)$ when $S$ is fixed. Centres not meeting
+$F$ can be deleted, so the minimum is a finite optimization over
+$F-S$. Every finite subset of a finitely generated abelian group
+injects into a finite quotient: in $G\simeq\Z^r\oplus T$, retain the
+finite group $T$ and reduce the free coordinates modulo a sufficiently
+large integer. For $r=0$, use $G$ itself.
+
+\begin{lemma}[Finite-window exchange]\label{loc:window}
+For finite nonempty $S,F\subset G$,
+\[
+ \frac{b(F)}{|F-S|}\le c_G(S).
+\]
+If $W=F\ominus S$ is nonempty, then
+\[
+ c_G(S)\le\frac{b(F)}{|W|}.
+\]
+Consequently, for every finite nonempty $E\subset G$,
+\begin{equation}\label{loc:expanded}
+ \frac{b(E+S)}{|E+S-S|}
+       \le c_G(S)\le\frac{b(E+S)}{|E|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let a periodic cover $C_0$ have centre fraction $\rho$.
+For every $x\in G$, its centres in $x+(F-S)$ cover $x+F$, so
+\[
+ b(F)\le\sum_{d\in F-S}1_{C_0}(x+d).
+\]
+Average over a period quotient. Each summand has mean $\rho$.
+Elements of $F-S$ that coincide modulo that period still occur
+as separate summands, which is legitimate for this upper count.
+Thus $b(F)\le|F-S|\rho$. Take the infimum over periodic covers.
+
+For the other inequality, choose a finite quotient
+$p:G\to Q$ injective on $W$, and let $C^*\subset Q$ be a minimum
+cardinality cover by $p(S)$. Choose $A\subset F-S$ with
+$F\subset A+S$ and $|A|=b(F)$. For every $x\in Q$, delete
+$C^*\cap(x+p(W))$ and add $x+p(A)$.
+A deleted centre has the form $x+p(w)$ with $w+S\subset F$,
+so every point it covered belongs to $x+p(F)$.
+The added centres cover that entire image, and all points outside it
+remain covered by undeleted centres. Thus the replacement covers $Q$.
+Its cardinality is at most
+$|C^*|-|C^*\cap(x+p(W))|+b(F)$; collisions among added centres or
+with undeleted centres only decrease it. Minimality implies
+\[
+ |C^*\cap(x+p(W))|\le b(F).
+\]
+Averaging over $x$ counts each centre $|p(W)|=|W|$ times and gives
+\[
+ |W|\frac{|C^*|}{|Q|}\le b(F).
+\]
+Pullback supplies a periodic cover of $G$ with centre fraction
+$|C^*|/|Q|$. This proves the upper bound with precisely the stated
+denominator. Only $W$ must inject; no injectivity of $F$, $S$, or
+$A$ was used. Finally, if $F=E+S$, then $E\subset F\ominus S$ and
+$F-S=E+S-S$, giving \eqref{loc:expanded}.
+\end{proof}
+
+The proof is a finite optimal-exchange argument in the tradition of
+reduced coverings \cite{fkk}. It complements the interval and torus
+comparisons of \cite[Lemmas 6.1, 6.5 and 11.1]{BJR}.
+It uses a minimum only in a finite quotient, so it does not posit a
+periodic minimum in $G$. Appendix~\ref{alt:section} retains a
+permutation construction that produces a cover from a local template;
+the present proof is shorter for the inequality alone.
+
+\subsection{Shortest root words and a weighted count}
+
+Let $\mathcal R=\{e_i-e_j:0\le i,j\le m,\ i\ne j\}$.
+For an integer $t\ge0$, set
+\[
+ P_t=\{a\in\Gamma_m:\|a\|_1\le2t\},\qquad
+ E_t=(P_t+K)/K,\qquad H_t=|E_t|.
+\]
+Matching positive and negative coordinate units shows that $P_t$
+is exactly the set of sums of at most $t$ directed roots.
+It is the full-root word ball, not the signed-basis word ball.
+The next argument permits any subgroup $K$, even one that identifies
+some marks.
+
+\begin{lemma}[One-step growth]\label{loc:growth}
+For every integer $t\ge1$,
+\begin{equation}\label{loc:growth-strong}
+       t(H_t-H_{t-1})\le m(H_t-1).
+\end{equation}
+In particular, if $t>m$, then $H_t/H_{t-1}\le t/(t-m)$.
+\end{lemma}
+
+\begin{proof}
+Order the $k(k-1)$ directed roots once and for all.
+A nonnegative integer vector $u$ records their multiplicities.
+For each element of $\Gamma_m/K$, choose a representative of minimum
+total degree $|u|=\sum u_i$, breaking ties by lexicographic order.
+Such a choice exists since there are finitely many vectors in each
+degree. Write $\mathcal N$ for the selected multiplicity vectors.
+Those of degree at most $t$ are in bijection with $E_t$.
+
+The set $\mathcal N$ is downward closed. Indeed, if $u\in\mathcal N$
+and $0\le w\le u$ coordinatewise, a preferable representative $w'$
+of the same group element as $w$ would make $w'+u-w$ preferable
+to $u$. Both degree and the tie-breaking comparison are preserved
+by addition of a fixed vector.
+
+The support of each $u\in\mathcal N$ has at most $m$ entries.
+Regard its distinct directed roots as edges on the $k$ labelled
+vertices, with opposite directions as two parallel undirected edges.
+If there were more than $k-1$ edges, there would be an undirected
+cycle, allowing a cycle of length two. Traversing it gives a
+nonzero relation $z$ among the selected roots, whose nonzero
+coefficients are $1$ or $-1$. Both $u+z$ and $u-z$ remain nonnegative
+and have the same image as $u$. If $\sum z_i\ne0$, one has smaller
+degree; otherwise one is lexicographically earlier. Both alternatives
+contradict selection. This argument uses relations among the roots
+before passing to the quotient and is therefore valid for every $K$.
+
+For every $u\in\mathcal N$ with $|u|\le t$, send weight $u_i-1$
+to $u-\mathbf e_i$ whenever $u_i>0$. The recipient is selected
+and has degree at most $t-1$. The total sent is
+$|u|-|\supp u|$. A fixed recipient $w$ receives at most
+$\sum_i w_i=|w|$, since the possible sender in direction $i$ is
+$w+\mathbf e_i$ and its weight is $w_i$. Hence
+\[
+ \sum_{\substack{u\in\mathcal N\\|u|\le t}}|u|
+ \le
+ \sum_{\substack{w\in\mathcal N\\|w|\le t-1}}|w|
+ +\sum_{\substack{u\in\mathcal N\\|u|\le t}}|\supp u|
+ \le
+ \sum_{\substack{w\in\mathcal N\\|w|\le t-1}}|w|+m(H_t-1).
+\]
+The zero vector contributes no support, explaining the correction
+$-1$. Cancelling the common degrees gives
+\eqref{loc:growth-strong}. Rearrangement and deletion of the negative
+constant $-m$ give the ratio bound.
+\end{proof}
+
+The rank in this estimate is the number $m=k-1$ of independent
+\emph{formal} marks. It cannot be replaced by the rank of the quotient:
+for $S=\{0,1,5\}\subset\Z$, one has $H_1=7$ and $H_2=19$,
+whereas substituting quotient rank one at $t=2$ would give
+$19/7\le2$.
+
+\paragraph{Normal forms and Hilbert functions.}
+The downward-closed normal forms use the same principle as
+\cite[proof of Theorem 1]{nr}; the forest support is the elementary
+cycle form of the total unimodularity of the type-$A$ root matrix
+\cite[Proposition 9]{af}. There is also a direct derivation of
+\eqref{loc:growth-strong} from \cite[Theorem 2.1]{bs}.
+For completeness, write $H_t^U$ for the number of selected vectors
+of exact support $U$ and degree at most $t$. Fix a nonempty support
+$U$ of size $d$ and subtract
+one from its positive coordinates. The resulting set
+$D_U\subset\N_0^d$ is downward closed. If $D_U=\varnothing$,
+the associated module is zero and its inequalities are immediate.
+Let $I_U$ be the monomial
+ideal of its complement and form
+$(\Bbbk[x_i:i\in U]/I_U)[z]$. Its degree-$j$ Hilbert function
+counts selected vectors of support $U$ and degree at most $j+d$.
+The cited inequality in $d+1$ variables, with $j=t-d-1$, gives
+\[
+          tH_{t-1}^U\ge(t-d)H_t^U \qquad(t>d).
+\]
+For $t\le d$ the same inequality holds because its right side is
+nonpositive. Sum over supports, adding the zero support separately:
+$t(H_t-H_{t-1})\le\sum_U |U|H_t^U\le m(H_t-1)$.
+Thus the coefficient and the correction term are obtainable from
+existing results. The weighted proof above avoids invoking commutative
+algebra.
+
+\paragraph{A weaker constant from general sumset inequalities.}
+Each root is a sum of at most two vectors from
+$\{\pm v_1,\ldots,\pm v_m\}$. Counting multiplicity vectors on these
+$2m$ signed basis vectors bounds $H_t$ by
+$\binom{2t+2m}{2m}$. For $t\ge2m$ a binomial comparison gives
+\[
+ H_t\le\binom{2t+2m}{2m}\le\binom{t+4m}{4m}.
+\]
+The second comparison is equality at $t=2m$ and follows thereafter
+by comparing successive ratios:
+$(1+2m/(2t+1))(1+m/(t+1))\le1+4m/(t+1)$.
+Write $H_t=\binom{x}{t}$ with $x\ge t$.
+Eliahou--Mazumdar \cite[Theorem 4.4]{em}, applied to the finite
+set $S_K-S_K$, gives $H_t/H_{t-1}\le x/t\le1+4m/t$.
+Together with Lemma~\ref{loc:window} this already yields
+$O(k/\eps)$ locality for $0<\eps\le1$.
+We make no historical first-occurrence claim
+for that order.
+
+\subsection{The finite relation table and its error}
+
+\begin{theorem}[Elementary relation radius]\label{loc:elementary}
+Let $K\le\Gamma_m$ be root-avoiding. For $t>m$ an integer, put
+$F_{t-1}=E_{t-1}+S_K$ and $b_{t-1}=b_{S_K}(F_{t-1})$.
+Then
+\begin{equation}\label{loc:interval}
+ \frac{b_{t-1}}{H_t}\le f(K)\le\frac{b_{t-1}}{H_{t-1}},
+ \qquad \frac{H_t}{H_{t-1}}\le\frac{t}{t-m}.
+\end{equation}
+The whole interval is determined by $K\cap P_{2t}$.
+Consequently, for every $\eps>0$ and
+\[
+ B\ge B_{\rm el}(k,\eps)
+       :=2\sqrt2\left\lceil m(1+\eps^{-1})\right\rceil,
+\]
+one has
+\[
+ f(J_B(K))\le f(K)\le(1+\eps)f(J_B(K)).
+\]
+For saturated $K$ the same statement holds with $U_B(K)$.
+\end{theorem}
+
+\begin{proof}
+The equality $S_K-S_K=E_1$ gives
+$F_{t-1}-S_K=E_{t-1}+E_1=E_t$.
+Lemma~\ref{loc:window} and Lemma~\ref{loc:growth} give
+\eqref{loc:interval}.
+
+We spell out the data needed for its finite optimum.
+Represent candidates by $P_t$ and demands by $P_{t-1}+V_k\subset P_t$.
+Equality between representatives in $P_t$ is decided by their
+difference in $P_{2t}$. To decide whether a candidate covers a demand
+represented by $a$, compare it with each $a-v_i$, all of which lie
+in $P_t$. There is no need to query a candidate-plus-mark of word
+length $t+1$. Centres outside $F_{t-1}-S_K=E_t$ do not help.
+These equivalence classes and incidences determine a finite set-cover
+problem, its minimum $b_{t-1}$, and both cardinalities in
+\eqref{loc:interval}.
+
+Choose $t=\lceil m(1+\eps^{-1})\rceil$. It satisfies $t>m$ and
+$t/(t-m)\le1+\eps$. Every element of $P_{2t}$ is a sum of at most
+$2t$ roots of norm $\sqrt2$, hence has norm at most $2\sqrt2t$.
+Both $J_B(K)$ and, if defined, $U_B(K)$ are contained in $K$ and
+contain every element of $K\cap P_{2t}$. Their membership patterns
+therefore agree on $P_{2t}$. Apply the common positive interval
+\eqref{loc:interval} to bound the ratio of their densities.
+The lower comparison is quotient monotonicity.
+\end{proof}
+
+The radius is uniform over all relations, not merely those in a fixed
+exact-rank stratum. For $q=0$ the saturated relation group is zero
+and its density is already $1/k$.
+A smaller Euclidean radius need not mean fewer entries than a
+different word-ball encoding, and exact set-cover minimization may
+still be expensive. The theorem is a terminating finite reduction,
+not a polynomial-time algorithm.
+The common-cost extension, including zero costs, is in
+Appendix~\ref{wt:section}.

@@ -1,0 +1,233 @@
+\section{A radius depending on the rank of the relations}\label{rad:section}
+
+Write $k=m+1$. Let $K\le\Gamma_m$ be saturated and contain no
+$e_i-e_j$ for $i\ne j$. Take $\rank K\le q\le k-2$. All lengths
+are inherited from $\R^{m+1}$, so for the integer basis
+$v_i=e_i-e_0$, $1\le i\le m$, we have
+\[
+ \left\|\sum_{i=1}^m z_i v_i\right\|^2
+ =\sum_{i=1}^m z_i^2+\left(\sum_{i=1}^m z_i\right)^2 .
+\]
+Recall that $U_B(K)$ is the intersection of $\Gamma_m$ with the real
+span of $\{b\in K:\|b\|\le B\}$. The ball is closed.
+When $q=0$ necessarily $K=U_0(K)=0$ and $R_{k,0}(\eps)=0$.
+For $q\ge1$ and $\eps>0$, define
+\begin{equation}\label{rad:formula}
+ r_s=\frac{\sqrt2}{(1+\eps)^{1/s}-1},\qquad
+ H_s=r_s^2+\frac14\sum_{j=s+1}^{q} r_j^2,\qquad
+ B_{\rm nl}(q,\eps)^2=\max_{1\le s\le q}H_s .
+\end{equation}
+
+\begin{theorem}[Residual rank bound]\label{rad:main}
+Let $k\ge3$, $1\le q\le k-2$ and $\eps>0$. For every $K\in X_q$
+and every $B\ge B_{\rm nl}(q,\eps)$,
+\[
+ f(U_B(K))\le f(K)\le(1+\eps)f(U_B(K)).
+\]
+Consequently
+\[
+ R_{k,q}(\eps)\le\min\{B_{\rm el}(k,\eps),B_{\rm nl}(q,\eps)\}.
+\]
+\end{theorem}
+
+The proof selects independent relations until the residual lattice has
+no short nonzero vector. The projection estimate is applied once, at
+termination. This avoids multiplying density losses over the selected
+relations.
+
+\subsection{Rounding lifts and stopping}
+
+We use Babai's nearest-plane rounding in reverse order, as described
+in \cite[p.~2]{BVC}, and the Gram--Schmidt estimate with coefficient $1/4$
+from Lagarias, Lenstra and Schnorr
+\cite[pp.~335--336 and proof of Theorem~2.1, p.~339]{LLS}.
+We give the calculation for arbitrary independent rows, which need
+only form a basis of the subgroup they generate.
+
+\begin{lemma}\label{rad:schedule}
+Let $k\ge3$, $1\le q\le k-2$ and $K\in X_q$.
+Given positive thresholds $a_1,\ldots,a_q$, put
+\[
+ B(a)^2=\max_{1\le s\le q}
+ \left(a_s^2+\frac14\sum_{j=s+1}^q a_j^2\right).
+\]
+There exists a saturated $J\le U_{B(a)}(K)$ with either $J=K$ or,
+for $s=q-\rank J\ge1$,
+\[
+ f(K)\le (1+\sqrt2/a_s)^s f(J).
+\]
+\end{lemma}
+\begin{proof}
+Write $h=\rank K$. Starting with the empty list, suppose
+$b_1,\ldots,b_p\in K$ are independent. Write
+$W_p=\Span_{\Q}\{b_1,\ldots,b_p\}$, $V_p=\Span_{\R}W_p$,
+and let $Q_p$ be orthogonal projection onto $V_p^\perp$ in $\R^{m+1}$.
+In particular $Q_0=I$. Stop if $p=h$. Otherwise put $s=q-p$.
+Stop also if there is no $b\in K$ with
+\begin{equation}\label{rad:test}
+ 0<\|Q_p b\|\le a_s .
+\end{equation}
+If there is one, choose any such $b$. Write $g_i=Q_{i-1}b_i$
+for $1\le i\le p$. Starting with $z=b$, perform the updates
+\[
+ z\ \longleftarrow\
+ z-\operatorname{nint}\left(\frac{\langle z,g_i\rangle}{\|g_i\|^2}\right)b_i
+ \qquad(i=p,p-1,\ldots,1),
+\]
+where either nearest integer is allowed at a tie.
+Since $b_i-g_i\in V_{i-1}$, the $g_i$ coefficient is brought into
+$[-1/2,1/2]$. Each update preserves all previously rounded coefficients
+because $g_j\perp V_i$ for $j>i$. Also $z$ stays in $K$ and
+$Q_pz=Q_pb\ne0$. Thus $b_{p+1}=z$ increases the rank by one,
+and $\|g_{p+1}\|=\|Q_p b\|\le a_s$. Orthogonality gives
+\begin{equation}\label{rad:lift}
+ \|b_{p+1}\|^2
+ \le a_s^2+\frac14\sum_{i=1}^{p}\|g_i\|^2
+ \le a_s^2+\frac14\sum_{j=s+1}^{q}a_j^2
+ \le B(a)^2 ,
+\end{equation}
+using $\|g_i\|\le a_{q-i+1}$ from the earlier steps.
+There are at most $h$ additions. This is an existence argument,
+requiring no claim about the cost of finding such vectors.
+
+At termination set $J=\Gamma_m\cap V_p=\Gamma_m\cap W_p$.
+The second equality follows by solving for coefficients using a
+nonsingular minor of the integer rows, which gives rational
+coefficients for every rational vector in $V_p$.
+The same argument applies to an independent spanning subset of the
+short relations in $K$. Clearing denominators and using saturation of
+$K$ gives
+\[
+ J\ \subseteq\ U_{B(a)}(K)\ \subseteq\ K .
+\]
+Here the first inclusion follows from \eqref{rad:lift}.
+Both intersections with real spans are saturated. If $p=h$ then
+$K\subseteq J$ as well.
+
+Suppose $p<h$. The matrix of $Q_p$ is rational, since for $p>0$
+it equals $I-D^\top(DD^\top)^{-1}D$ with $D$ the matrix of the
+selected rows. Thus $Q_p\Gamma_m$ lies in a scaled integer lattice
+and hence is a lattice in its real span. The quotient maps give
+\[
+ Q_p\Gamma_m\simeq\Gamma_m/J,\qquad
+ (Q_p\Gamma_m)/(Q_pK)\simeq\Gamma_m/K .
+\]
+The second quotient is free, so $Q_pK$ is saturated in the first
+lattice. Its rank is $d=h-p$ with $1\le d\le s$. Its minimum nonzero
+length $\mu$ exceeds $a_s$ by the closed test \eqref{rad:test}.
+Use $\Lambda=Q_p\Gamma_m$, $T=\{Q_pv_i:0\le i\le m\}$,
+$L=Q_pK$, and take $P$ to be orthogonal projection within
+$\Span_{\R}\Lambda$ onto $\Span_{\R}L$. The differences of $T$
+generate $\Lambda$. Each projected difference is $PQ_p(e_i-e_j)$,
+so $\delta=\diam(PT)\le\sqrt2$ by contraction. The two isomorphisms
+preserve the indicated marks, hence Corollary~\ref{proj:direction}
+yields
+\[
+ f(K)\le(1+\delta/\mu)^d f(J)
+       \le(1+\sqrt2/a_s)^s f(J).
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rad:main}]
+Set $a_s=r_s$ in Lemma~\ref{rad:schedule}.
+Each possible stopping factor is $(1+\sqrt2/r_s)^s=1+\eps$.
+For $B\ge B_{\rm nl}(q,\eps)$, nesting of the closed balls gives
+$J\subseteq U_{B_{\rm nl}(q,\eps)}(K)\subseteq U_B(K)\subseteq K$,
+where the last inclusion uses saturation. Pullback of covers gives
+$f(J)\le f(U_B(K))\le f(K)$, also when $J=K$.
+Theorem~\ref{loc:elementary} applies to this same
+family and error, so the smaller of the two sufficient radii suffices.
+\end{proof}
+
+The saturation hypothesis enters the inclusion $U_B(K)\subseteq K$.
+For example, $2\Z(e_1-e_0)$ avoids roots but its saturated span
+contains $e_1-e_0$. Allowing arbitrary kernels in
+Theorem~\ref{proj:matrix} does not remove this obstruction.
+
+\subsection{Comparison of thresholds}
+
+For comparison take the linear thresholds $a_s^{\rm lin}=r_q s/q$
+and write $B_{\rm lin}=B(a^{\rm lin})$. Set
+\[
+ G_s=s^2+\frac14\sum_{j=s+1}^q j^2,\qquad
+ C_q=\frac1{q^2}\max_{1\le s\le q} G_s,
+ \qquad B_{\rm lin}^2=C_q r_q^2 .
+\]
+
+\begin{proposition}\label{rad:compare}
+The linear thresholds also give the error factor $1+\eps$.
+For every $\eps>0$,
+\[
+ \begin{cases}
+ B_{\rm nl}=B_{\rm lin}=r_q & (1\le q\le7),\\
+ B_{\rm nl}<B_{\rm lin} & (q\ge8).
+ \end{cases}
+\]
+For each fixed $q\ge1$,
+\[
+ \lim_{\eps\downarrow0}\eps B_{\rm nl}
+ =\lim_{\eps\downarrow0}\eps B_{\rm lin}
+ =q\sqrt{2C_q}.
+\]
+\end{proposition}
+\begin{proof}
+Write $a=\log(1+\eps)>0$. Since
+$(e^u-1)/u=\int_0^1 e^{tu}\,dt$ is strictly increasing in $u>0$,
+substitution of $u=a/s$ shows that $r_s/s$ is strictly increasing
+in $s$. Hence $r_s\le a_s^{\rm lin}$ with strict inequality for
+$s<q$. The stopping factors in Lemma~\ref{rad:schedule} can only
+decrease on replacing $r_s$ by $a_s^{\rm lin}$.
+
+The difference $G_{s+1}-G_s=3(s+1)^2/4-s^2$ is positive for
+$1\le s\le6$ and negative for $s\ge7$. Thus the maximum occurs at
+$\min(q,7)$. Summing squares gives
+\[
+ C_q=
+ \begin{cases}
+ 1 & (1\le q\le7),\\
+ (q+1)(2q+1)/(24q)+14/q^2 & (q\ge8).
+ \end{cases}
+\]
+Each $H_s$ is at most $r_q^2G_s/q^2$, strictly so for $s<q$.
+The common last term $H_q=r_q^2$ attains the linear maximum when
+$q\le7$ and falls strictly below it when $q\ge8$, proving both
+comparisons. Finally $\eps r_s\to\sqrt2\,s$ by differentiation at
+$\eps=0$. Taking the limit through the finite maximum proves the
+claim for fixed $q$.
+\end{proof}
+
+The thresholds $r_s$ minimize $B(a)$ under the following restricted
+requirement. For each $s$, demand $(1+\delta/\mu)^d\le1+\eps$ for
+all independent numerical inputs $1\le d\le s$, $0\le\delta\le\sqrt2$,
+$\mu>a_s$. If $a_s<r_s$, taking $d=s$, $\delta=\sqrt2$ and
+$\mu=(a_s+r_s)/2$ violates that requirement. Thus $a_s\ge r_s$
+is necessary, and $B(a)$ is nondecreasing in each argument.
+These numerical inputs need not occur together in any lattice.
+This calculation gives no lower bound on $R_{k,q}(\eps)$.
+
+\subsection{A directional stopping rule}
+
+At any intermediate rational subspace
+$W_p\subseteq\Span_{\Q}K$ constructed in Lemma~\ref{rad:schedule},
+retain the real span $V_p$ and projections $Q_p,P$ defined there.
+For $0\ne w\in Q_pK$ both projections preserve the inner product
+against $w$. The width is therefore
+\[
+ h_P(w)=\max_{i,j}\langle e_i-e_j,w\rangle
+       =\max_i w_i-\min_i w_i .
+\]
+For $s=q-p\ge1$ set $\sigma=(1+\eps)^{1/s}-1$.
+One may select only $b\in K$ with $w=Q_pb\ne0$ and
+$h_P(w)>\sigma\|w\|^2$. Indeed such $w$ satisfy
+$\|w\|<\sqrt2/\sigma=r_s$, so \eqref{rad:lift} still applies.
+If no such $w$ exists and $p<h$, then $\eta\le\sigma$ and
+Corollary~\ref{proj:direction} bounds the loss by
+$(1+\sigma)^{h-p}\le1+\eps$. By completing the square the selection
+condition is membership in the union, over $i\ne j$, of the open balls
+in $V_p^\perp$ given by
+\[
+ \left\|w-\frac{Q_p(e_i-e_j)}{2\sigma}\right\|^2
+ <\frac{\|Q_p(e_i-e_j)\|^2}{4\sigma^2}.
+\]
+This refines the choice of relations while preserving the same uniform
+radius in \eqref{rad:formula}.

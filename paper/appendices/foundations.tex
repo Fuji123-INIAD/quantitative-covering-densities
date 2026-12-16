@@ -1,0 +1,180 @@
+\section{Foundational density facts}
+\label{prelim:section}
+
+This appendix supplies the normalization and limiting arguments used
+in the main text. They are independent of the projection estimate and
+of the numerical extremal results for any particular cardinality.
+
+\subsection{Periodic and arbitrary coverings}
+
+A sequence of finite nonempty sets $(D_n)$ in $G$ is a
+F{\o}lner sequence if
+$|(D_n+a)\mathbin\triangle D_n|/|D_n|\to0$ for every fixed $a\in G$.
+For $C\subset G$ its lower density along the sequence is
+$\liminf_n |C\cap D_n|/|D_n|$.
+
+\begin{proposition}[Finite boxes and the density convention]
+\label{prelim:finite-window}
+For every fixed F{\o}lner sequence in a finitely generated abelian
+group $G$, the infimum of lower densities over all coverings by $S$
+equals the periodic infimum $c_G(S)$ in \eqref{intro:density}.
+If $G=\Z^r$ with $r\ge1$, translate $S$ to contain zero and put
+\[
+ Q_n=\{0,\ldots,n-1\}^r,\qquad
+ D=\max_{1\le i\le r}
+       \left(\max_{s\in S}s_i-\min_{s\in S}s_i\right),\qquad
+ b_n=b_S(Q_n).
+\]
+Then
+\begin{equation}\label{prelim:box}
+ \max\left\{\frac1{|S|},\frac{b_n}{(n+D)^r}\right\}
+       \le c_G(S)\le\frac{b_n}{n^r}\le1,
+\end{equation}
+and the displayed rational lower and upper bounds differ by at most
+$rD/n$.
+\end{proposition}
+
+\begin{proof}
+Translating $S$ and countertranslating the centres preserves coverage
+and periodic fractions. It also preserves lower density by the
+F{\o}lner condition.
+Any local minimum may be restricted to $Q_n-S$.
+Repeating it by $n\Z^r$ covers every box and hence all of $G$,
+with density at most $b_n/n^r$. Coincidences modulo the period
+reduce the number of centres. Also $b_n\le n^r$ since $0\in S$.
+For any, possibly nonperiodic, cover $C$ and every $x$,
+\[
+ b_n\le\sum_{v\in Q_n-S}1_C(x+v).
+\]
+Average over $x\in D_N$. For each fixed $v$, translating $D_N$
+changes the average by at most
+$|(D_N+v)\mathbin\triangle D_N|/|D_N|=o(1)$.
+Since $n$ is fixed, there are only finitely many $v$.
+Taking the lower limit shows that the lower density of $C$ is at
+least $b_n/|Q_n-S|\ge b_n/(n+D)^r$.
+The same averaging of $\sum_{s\in S}1_C(x-s)\ge1$ gives $1/|S|$.
+
+A periodic set has its stated centre fraction along every F{\o}lner
+sequence: frequencies of any two cosets in its finite period quotient
+differ by $o(1)$, and the sum over all cosets is one.
+Finally,
+\[
+ 0\le\frac{b_n}{n^r}-\frac{b_n}{(n+D)^r}
+ \le1-(1+D/n)^{-r}\le rD/n.
+\]
+Thus these bounds squeeze the periodic infimum as $n\to\infty$,
+and every cover has lower density at least that infimum.
+Periodic covers approach it, proving the equality of infima.
+
+For $G=\Z^r\oplus T$, with $r\ge1$ and $T$ finite, again translate
+$S$ to contain zero. Use $Q_n=\{0,\ldots,n-1\}^r\times T$ and the
+free-coordinate spread $D$. Repetition by $n\Z^r\times\{0\}$ retains
+all layers. Now $b_n\le |T|n^r$ and $|Q_n-S|\le |T|(n+D)^r$,
+so the same squeeze applies, first taking the lower limit in $N$
+for fixed $n$, then letting $n\to\infty$.
+
+If $r=0$, for any nonempty proper $E\subset G$ choose $a$ moving a
+point of $E$ outside $E$. Since $|E+a|=|E|$, we have
+$|(E+a)\mathbin\triangle E|\ge2$, so the ratio to $|E|$ is at least
+$2/|G|$. There are only finitely many shifts, hence all these ratios
+for $D_N$ are simultaneously below $2/|G|$ for large $N$.
+Thus $D_N=G$ eventually, and the claim reduces to the finite minimum.
+\end{proof}
+
+The box/torus limit is consistent with
+\cite[Lemma 11.1]{BJR}; the boundary argument above also identifies
+the lower-density convention needed when using one-dimensional
+density formulas. It provides a terminating approximation algorithm
+by finite set-cover search, without a complexity guarantee.
+
+\subsection{Difference groups, quotients, and configurations}
+
+\begin{lemma}[Ambient invariance]\label{prelim:ambient}
+Let $H=\langle S-S\rangle$ and $s_0\in S$. Then
+$c_G(S)=c_H(S-s_0)$ for every finitely generated abelian ambient group.
+\end{lemma}
+
+\begin{proof}
+Translate to $s_0=0$, so $S\subset H$.
+In any finite period quotient of $G$, each coset of the image of $H$
+is covered separately. The restriction of the centres to each coset
+lifts to a periodic cover of $H$. Its fraction within that coset
+is at least $c_H(S)$; averaging proves $c_G(S)\ge c_H(S)$.
+
+Conversely, take a periodic cover of $H$ with period $J$.
+The finite subgroup $H/J$ of the finitely generated group $G/J$
+injects into a finite quotient. If its kernel lifts to $P\le G$,
+then $P\cap H=J$. Copy the chosen cover of $H/J$ into every coset
+of its image in $G/P$. Its fraction in $G/P$ is the original
+fraction in $H/J$. Pull back and take the infimum.
+\end{proof}
+
+\begin{proposition}[Normalization and the relation model]
+\label{prelim:model}
+Surjective homomorphisms satisfy \eqref{intro:monotone}, and deletion
+of points leaving a nonempty subset cannot decrease centre density
+after normalization to the difference group. If $S$ has $k$ points in a free difference
+lattice of rank $r$, then
+\[
+                    \frac1k\le c(S)\le\frac1{r+1}.
+\]
+For $k\ge2$ put $m=k-1$. Ordered configurations of $k$ distinct
+points in free lattices, up to rational
+affine equivalence (an affine isomorphism between their rational
+affine spans), correspond exactly to saturated root-avoiding
+subgroups of $\Gamma_m$, with affine rank $r=m-\rank K$.
+\end{proposition}
+
+\begin{proof}
+Pullback of a cover under a surjection preserves the centre fraction
+in corresponding finite quotients. If $\varnothing\ne T\subseteq S$, a covering
+by $T$ also covers by $S$ in a common ambient group; the preceding
+lemma permits separate normalization. For the upper bound select
+$r+1$ affinely independent points. In their difference lattice
+they are $\{0,b_1,\ldots,b_r\}$ for an integer basis. Sending $b_i$
+to $i$ modulo $r+1$ maps the marks bijectively to the cyclic group,
+so the kernel gives a tiling of density $1/(r+1)$.
+Incidence counting gives the lower bound.
+
+The map $\Phi_S$ in Section~\ref{intro:section} has free quotient,
+so its kernel is saturated. Since $\Phi_S(e_i-e_j)=s_i-s_j$ for
+$i\ne j$, distinctness of the marks is exactly root avoidance. Conversely, such a subgroup gives a free quotient
+with distinct marked generators. Equal kernels give an isomorphism
+of difference lattices carrying corresponding differences to one
+another; extending over $\Q$ and restoring the origins gives a
+rational affine equivalence. Such an equivalence preserves all
+integer affine relations, proving the converse. The rank formula
+follows from the kernel--quotient rank identity.
+\end{proof}
+
+The equivalence of saturation with a torsion-free quotient and the
+finite generation of subgroups of $\Z^m$ follow from Smith normal
+form. All algorithmic uses below involve exact integer elimination,
+not floating-point rank tests.
+
+\subsection{The equality case of incidence counting}
+
+\begin{lemma}[Density equality and tiling]\label{prelim:tiling}
+A finite $k$-point set in a finitely generated abelian group has
+$c_G(S)=1/k$ if and only if it tiles that group by translations.
+The tiling is not required to be periodic.
+\end{lemma}
+
+\begin{proof}
+A tiling satisfies $\sum_{s\in S}1_C(x-s)=1$ everywhere.
+F{\o}lner averaging gives centre density $1/k$, and
+Proposition~\ref{prelim:finite-window} identifies the infimum.
+Conversely, take periodic covers $C_n$ of fractions $\rho_n\to1/k$.
+Their surplus
+$h_n(x)=\sum_{s\in S}1_{C_n}(x-s)-1$ is a nonnegative integer
+with mean $k\rho_n-1$.
+For each finite window $F$, the average over translations of
+$\sum_{x\in F}h_n(x+t)$ is $|F|(k\rho_n-1)$.
+For large $n$ it is below one, so some translate has zero surplus
+on all of $F$.
+Choose an increasing finite exhaustion of $G$ and such translated
+covers. A diagonal subsequence of their indicators converges
+pointwise. The equation at each point involves only the finitely
+many coordinates $x-S$, so it passes to the limit. The limit tiles.
+Periodicity need not survive this limit.
+\end{proof}

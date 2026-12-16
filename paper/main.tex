@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,enumitem,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+\usepackage{bookmark}
+\usepackage{url}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\sat}{sat}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\vol}{vol}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2.5em}
+\title{Integer Relations and Quantitative Bounds\\
+for Translational Covering Densities}
+\author{Author information pending confirmation}
+\date{15 December 2026\\\small Private manuscript for mathematical review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how integer relations among a finite set of marked points
+control its translational covering density, defined as the infimum of
+periodic centre fractions. Let $T$ be a finite nonempty subset of a
+free lattice $\Lambda$ of finite rank, with $\langle T-T\rangle_{\Z}=\Lambda$.
+Let $\pi$ be the quotient by a subgroup $L$ of positive rank and
+equip $V=\Span_{\R}L$ with an inner product. For a linear retraction
+$P:\Span_{\R}\Lambda\to V$ and a real linear map $A:V\to V$, we prove
+$c_{\Lambda/L}(\pi T)\le\det(A)c_\Lambda(T)$ whenever
+$\langle(A-I)t,t\rangle\ge
+\max_{a,b\in T}\langle P(a-b),t\rangle$ for $0\ne t\in L$.
+The kernel need not be saturated. For $L=0$ the quotient map preserves density.
+Finite covering transport connects
+the geometric counting estimate to covering density.
+An elementary finite-window argument gives the explicit sufficient
+relation radius
+$2\sqrt2\lceil(k-1)(1+\eps^{-1})\rceil$; a second bound uses the
+relation rank and a nonlinear choice of stopping thresholds.
+In the other direction, the planar four-point sets
+$\{0,(n+1)e,f,f+ne\}$ satisfy
+$4c-1\ge(24n+10)^{-1}$.
+Their primitive relation lengths imply
+$\liminf_{\eps\downarrow0}\eps R_{4,1}(\eps)\ge1/12$,
+and hence $R_{4,1}(\eps)=\Theta(\eps^{-1})$.
+We also derive radius consequences of known density formulas and
+collect structural and effective consequences of locality.
+The arguments distinguish inherited methods, explicit quantitative
+consequences, and the remaining questions about sharp constants.
+\end{abstract}
+\noindent\textbf{Keywords:} translational covering; integer relation;
+covering density; lattice quotient; quantitative locality; finite window.
+
+\medskip
+\noindent\textbf{Manuscript status.}
+This is a private candidate manuscript, not a submitted or published paper.
+The research and preparation were substantially AI-assisted;
+the disclosure at the end specifies the human and AI roles.
+This revision incorporates two independent AI reviews of the preceding
+draft. The AI integration step checked the changes in this revision.
+Human expert review and comparison with three restricted-access
+historical papers remain outstanding. No historical priority or general sharpness is asserted.
+
+\tableofcontents
+\input{sections/introduction}
+\input{sections/locality}
+\input{sections/projection}
+\input{sections/radius}
+\input{sections/lower_bounds}
+\input{sections/scope}
+\label{main:last}
+\clearpage
+\appendix
+\input{appendices/foundations}
+\input{appendices/structure}
+\input{appendices/algorithms}
+\input{appendices/weighted}
+\input{appendices/alternative}
+\label{appendix:last}
+\input{sections/disclosure}
+\begingroup
+\raggedright
+\interlinepenalty=10000
+\bibliographystyle{plainurl}
+\bibliography{references}
+\endgroup
+\end{document}

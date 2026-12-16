@@ -1,0 +1,275 @@
+\section{Covering density and integer relations}
+\label{intro:section}
+
+A finite set can cover a lattice by translations even when its copies
+cannot fit together without overlap. The quantity of interest is the
+least density of translation centres. We ask how this quantity changes
+when a configuration acquires integer relations, and how much of the
+relation data is needed to approximate it.
+
+For example, the configurations
+\[
+ \{0,(n+1)e,f,f+ne\}\subset\Z^2,\qquad n\ge1,
+\]
+have four distinct points and one independent affine relation.
+As $n$ grows, its shortest nonzero relation grows in length, and any
+fixed bounded list of relation tests eventually sees four affinely
+independent formal marks. The latter configuration tiles at centre
+density $1/4$. Our estimates quantify both the approach to $1/4$ and
+an obstruction to making that approach arbitrarily fast. The same
+question for many points requires two different parameters: the number
+of marks and the rank of their relation subgroup.
+
+\subsection{Density conventions}
+
+Throughout, a group is written additively. Unless a free lattice is
+explicitly required, it is a finitely generated abelian group.
+For a finite nonempty $S\subset G$, a set of centres $C\subset G$
+\emph{covers} $G$ if $C+S=G$. It is periodic if $C+P=C$ for a
+finite-index subgroup $P\le G$. We use the centre density
+\begin{equation}\label{intro:density}
+ c_G(S)=\inf_{\substack{C+S=G,\ C+P=C\\{}[G:P]<\infty}}
+              \frac{|C/P|}{[G:P]} .
+\end{equation}
+Refining $P$ does not change the displayed fraction. In a finite group,
+this is the minimum covering number divided by $|G|$.
+No minimum over periodic coverings of an infinite group is assumed.
+The average covering multiplicity is $|S|c_G(S)$ and the covering
+efficiency is its reciprocal. These conventions agree with the
+free abelian density convention of Bollob\'as, Janson and Riordan
+\cite[Sections 5 and 11]{BJR}; their unnormalized covering number for a finite
+group must first be divided by the group order.
+
+Translation of $S$ does not change its density. With
+$H=\langle S-S\rangle$, one has
+$c_G(S)=c_H(S-s_0)$ for any $s_0\in S$
+(Lemma~\ref{prelim:ambient}). Thus we may normalize to the difference
+group. Pullback under a surjective homomorphism gives
+\begin{equation}\label{intro:monotone}
+ c_G(S)\le c_{G'}(\pi S).
+\end{equation}
+For a $k$-point set, incidence counting gives $c_G(S)\ge1/k$.
+In a free difference lattice of rank $r$, deleting all but an
+affinely independent $(r+1)$-point subset gives
+$c_G(S)\le1/(r+1)$.
+The complete normalization arguments, the equivalence with the
+infimum of lower densities along any fixed F{\o}lner sequence, and
+the equivalence between $c_G(S)=1/k$ and the existence of a possibly
+nonperiodic tiling appear in Appendix~\ref{prelim:section}.
+Those facts do not assert the existence of an optimal periodic covering.
+
+\subsection{A fixed relation model}
+
+Fix $k\ge2$ and put $m=k-1$. Let
+\[
+ \Gamma_m=\{a=(a_0,\ldots,a_m)\in\Z^{m+1}:
+                         a_0+\cdots+a_m=0\}.
+\]
+\[
+ v_i=e_i-e_0\ (0\le i\le m),\qquad V_k=\{v_0,\ldots,v_m\}.
+\]
+The vectors $v_1,\ldots,v_m$ are an integer basis; $v_0=0$.
+Norms on $\Gamma_m$ are inherited from $\R^{m+1}$, not from the
+coordinate Euclidean norm in that integer basis.
+For ordered distinct marks $S=(s_0,\ldots,s_m)$, the map
+\[
+ \Phi_S:\Gamma_m\longrightarrow\langle S-S\rangle,\qquad
+             a\longmapsto\sum_{i=0}^m a_i s_i
+\]
+is surjective. Its kernel $K(S)$ contains no root $e_i-e_j$ with
+$i\ne j$. Conversely, a \emph{root-avoiding} subgroup $K\le\Gamma_m$
+gives distinct marks
+$S_K=V_k+K$ in $G_K=\Gamma_m/K$. Write
+\[
+ f(K)=c_{G_K}(S_K).
+\]
+Inclusion of relation subgroups increases density by
+\eqref{intro:monotone}. In particular, $f(0)=1/k$: sending
+$v_i$ to $i$ modulo $k$ supplies a tiling.
+
+A subgroup is \emph{saturated} if
+$K=\Gamma_m\cap\Span_{\Q}K$, equivalently if its quotient is torsion-free.
+For saturated root-avoiding $K$, the quotient rank is
+$r=m-\rank K\ge1$. Ordered configurations in free lattices, up to
+rational affine equivalence, correspond exactly to these subgroups;
+the two directions of this correspondence are proved in
+Proposition~\ref{prelim:model}. We distinguish
+\[
+ X_q=\{K:\ K\text{ saturated and root-avoiding},\ \rank K\le q\},
+ \qquad 0\le q\le k-2,
+\]
+from its exact-rank stratum. When saturation is not imposed, write
+$Y_j$ for the corresponding rank-at-most-$j$ family,
+$0\le j\le m$. The spaces and their topology are used only in the
+appendices; the quantitative arguments begin with individual subgroups.
+
+For $B\ge0$ we always use the \emph{closed} Euclidean ball and define
+\begin{align}
+ U_B(K)&=\Gamma_m\cap
+       \Span_{\Q}\{a\in K:\|a\|_2\le B\}
+                       &&(K\text{ saturated}),\label{intro:U}\\
+ J_B(K)&=\langle a\in K:\|a\|_2\le B\rangle_{\Z}
+                       &&(K\text{ arbitrary}).\label{intro:J}
+\end{align}
+Both truncations are contained in $K$. Saturating $J_B$ when $K$ is
+not saturated can introduce roots or remove torsion, so these two
+operations are not interchangeable.
+
+For $\eps>0$, the uniform relative truncation radius is
+\begin{equation}\label{intro:R}
+ R_{k,q}(\eps)=\inf\{B\ge0:
+          f(K)\le(1+\eps)f(U_B(K))\text{ for every }K\in X_q\}.
+\end{equation}
+The other inequality $f(U_B(K))\le f(K)$ is automatic.
+This convention compares all ranks \emph{at most} $q$.
+It also controls two configurations with identical membership in the
+closed ball: they have the same truncation, so each density is at most
+$1+\eps$ times the other. Conversely, $K$ and $U_B(K)$ have identical
+membership there, proving equivalence with that pairwise convention.
+Absolute error, fixed exact rank, and the discovery of a periodic
+minimizer are different questions.
+
+\subsection{The quantitative results}
+
+Our geometric result concerns a free source lattice $\Lambda$, a
+finite set $T$ with $\langle T-T\rangle=\Lambda$, and an arbitrary
+subgroup $L\le\Lambda$ of positive rank $d$. Fix an inner product on
+$\R L$ and a linear retraction $P:\R\Lambda\to\R L$. Define
+\[
+ h_P(t)=\max_{a,b\in T}\langle P(a-b),t\rangle .
+\]
+Theorem~\ref{proj:matrix} proves that if a real linear map
+$A:\R L\to\R L$ satisfies
+\begin{equation}\label{intro:Acondition}
+ \langle(A-I)t,t\rangle\ge h_P(t)\qquad(0\ne t\in L),
+\end{equation}
+then $\det A>0$ and
+\begin{equation}\label{intro:det}
+ c_{\Lambda/L}(\pi T)\le\det(A)c_\Lambda(T).
+\end{equation}
+The kernel may be nonsaturated and the target may be finite.
+The geometry counts possible lifts; a shared finite lift makes them
+into actual coverings without an independence assumption.
+Putting
+$\eta_P=\max_{0\ne t\in L}h_P(t)/\|t\|^2$ and
+$\delta=\max_{a,b\in T}\|P(a-b)\|$ gives the corollaries
+\[
+ c_{\Lambda/L}(\pi T)
+ \le(1+\eta_P)^d c_\Lambda(T)
+ \le(1+\delta/\mu)^d c_\Lambda(T),
+ \qquad \mu=\min_{0\ne t\in L}\|t\|.
+\]
+For real retractions the conclusions compare infima; a limiting
+periodic minimizer is not part of the statement.
+
+An independent finite-window argument proves
+\begin{equation}\label{intro:elementary}
+ B_{\rm el}(k,\eps)=2\sqrt2
+             \left\lceil(k-1)(1+\eps^{-1})\right\rceil
+\end{equation}
+is sufficient, including for integer truncation in groups with torsion
+(Theorem~\ref{loc:elementary}). For saturated relations, the geometric
+argument gives another sufficient radius:
+\begin{align}
+ r_s(\eps)&=\frac{\sqrt2}{(1+\eps)^{1/s}-1},\label{intro:rs}\\
+ B_{\rm nl}(q,\eps)^2
+   &=\max_{1\le s\le q}
+        \left(r_s(\eps)^2+\frac14\sum_{j=s+1}^q r_j(\eps)^2\right).
+                                                        \label{intro:Bnl}
+\end{align}
+Thus for $1\le q\le k-2$,
+\begin{equation}\label{intro:combined}
+ R_{k,q}(\eps)\le
+        \min\{B_{\rm el}(k,\eps),B_{\rm nl}(q,\eps)\}.
+\end{equation}
+The rank-zero radius is zero. The nonlinear schedule improves the
+linear adapted schedule for $q\ge8$ and every fixed $\eps>0$; it agrees
+for $q\le7$ and has the same leading coefficient as $\eps\downarrow0$
+for every fixed $q$. This compares two proved upper bounds, not all
+possible methods or the unknown optimal radius.
+
+Theorem~\ref{low:four} proves
+\[
+ 4c\bigl(\{0,(n+1)e,f,f+ne\}\bigr)-1\ge\frac1{24n+10}.
+\]
+The primitive relation length is $\sqrt{4n^2+4n+2}$, so
+\[
+ \liminf_{\eps\downarrow0}\eps R_{4,1}(\eps)\ge\frac1{12},
+ \qquad R_{4,1}(\eps)=\Theta(\eps^{-1}).
+\]
+The estimate comes from finite averaging of forward and reverse
+covering residuals and a local parity obstruction. It is a lower
+bound on density, not its exact value, and $1/12$ is not claimed to
+be the optimal asymptotic coefficient.
+Further results treat prime cardinalities, products with tiles,
+the maximal relation rank, and two exact small cases.
+
+\subsection{Relation to earlier work}
+
+General translational covering and its normalizations are treated by
+Bollob\'as, Janson and Riordan \cite{BJR}.
+Qualitative continuity and effective finite approximation also follow
+from the finite-graph methods of Elek \cite[Theorem 1]{elek} and of
+Hassidim, Kelner, Nguyen and Onak \cite[Lemma 5 and Algorithm 3]{hkno}, after encoding covering
+as bounded-degree local optimization and using the uniform polynomial
+growth of the relevant abelian graphs.
+Our elementary argument supplies explicit finite relation tests and
+constants. It is not presented as the first quantitative locality
+theorem.
+
+The local exchange in Section~\ref{loc:section} is a finite form of
+the reduced-covering method \cite{fkk}, with the interval and
+torus comparisons in \cite[Lemmas 6.1, 6.5 and 11.1]{BJR} as related
+special cases. Shortest lexicographic representatives use the
+standard-normal-form principle of Nathanson and Ruzsa
+\cite[proof of Theorem 1]{nr}. The support-forest argument and
+Boij--Smith's Hilbert-function inequality
+\cite[Theorem 2.1]{bs} recover the same one-step growth estimate,
+including its correction term; we give a direct weighted count.
+Eliahou--Mazumdar's sumset inequalities
+\cite[Theorem 4.4]{em} also yield the order $O(k/\eps)$.
+The explicit coefficient therefore has an elementary derivation from
+existing components as well as the proof given here.
+
+The finite-index geometry underlying \eqref{intro:det} is related
+to the lattice-point estimates of Henk and Malikiosis
+\cite{Henk,Malikiosis}. The covering-specific step is its connection to
+periodic centre density through the shared lift and its two finite
+averages. The Gram--Schmidt reverse rounding in
+Section~\ref{rad:section}, including the factor $1/4$, belongs to the
+lattice-basis method of Lagarias, Lenstra and Schnorr \cite{LLS}.
+Our application allocates the admissible error according to the
+residual relation rank and uses \eqref{intro:det} at the stopping stage.
+
+The maximal-rank examples use Huang's exact domination-ratio formula
+\cite[Theorem 1.4]{H22}, with an explicit conversion to our relation
+radius. Product density is inherited from \cite[Lemma 3.6 and (11.2)]{BJR}.
+The three-point density input is Frankl--Kupavskii--Sagdeev
+\cite[Theorem 1]{FKS}; a relevant extremal subfamily already occurs in
+Huang \cite{H19}. Appendix~\ref{alg:section} attributes integer
+generating-set compression to the stronger theorem of
+Aliev, Averkov, De Loera and Oertel \cite{AADO2020,AADO2022},
+rather than treating our elementary index argument as a new
+sparsity theorem. The subgroup-space setting and the symbolic-dynamical
+computability route are discussed with
+\cite{CGP2010,STorma2024}.
+
+The determinant estimate and the quantitative planar four-point
+obstruction are the principal contributions whose relation to the
+historical covering literature still requires direct comparison.
+In particular, the full texts of Schmidt \cite{Schmidt2003} and
+Schmidt--Tuller \cite{SchmidtTullerI2008,SchmidtTullerII2010}
+have not been used in this manuscript preparation. Public bibliographic
+information, abstracts, and citations by accessible papers identify
+the second Schmidt--Tuller paper as relevant to linear transformations
+and planar four-point sets. This unresolved comparison prevents a
+priority claim. It does not enter any proof below.
+
+The numerical five-point extremal theorem is a separate study
+\cite{Fujita2026}. None of its enumeration, certificates, or
+six-point reductions is an input to the present general theory.
+Section~\ref{loc:section} gives locality,
+Sections~\ref{proj:section}--\ref{rad:section} give projection and
+rank-dependent upper bounds, and Section~\ref{low:section} supplies
+lower bounds. The appendices collect foundational, structural, and
+algorithmic consequences and an alternative finite construction.

@@ -1,0 +1,68 @@
+\section{An alternative finite construction}
+\label{alt:section}
+
+We retain the permutation proof of the upper window inequality to
+separate an explicit construction from the finite minimum used in
+Lemma~\ref{loc:window}. Its probability calculation uses only one
+uniform permutation and the familiar earliest-element principle;
+related shared-order formulas appear in \cite{bro,corr,angel}.
+
+Fix a local cover $A$ of $F$ with $|A|=b(F)$ and put
+$I=\bigcap_{s\in S}(s-F)=-(F\ominus S)$, assumed nonempty.
+Choose a finite quotient $p:G\to Q$ injective on $I$.
+For a uniformly ordered $Q$, each demand $x\in Q$ chooses the
+earliest anchor $a\in x-p(F)$. Choose a representative
+$f\in F$ of $x-a$ and a local centre $c\in A$ with $f-c\in S$,
+using fixed rules in case of ties. Put the centre $a+p(c)$
+into the global set. Every demand is covered for every ordering.
+
+Fix a possible resulting centre $y$ and an offset $c\in A$.
+Its only possible anchor is $a=y-p(c)$. If this pair is used,
+the corresponding demand is $x=y+p(s)$ for some $s\in S$.
+Every eligible anchor set $x-p(F)$ contains $y+p(I)$.
+Thus $a$ must be earliest in $\{a\}\cup(y+p(I))$.
+This event has probability at most $1/|I|$; this remains true if
+$a$ belongs to the protected set. A union bound over $c\in A$
+and then an average over $y$ gives expected centre fraction at
+most $b(F)/|I|$. Some ordering therefore yields a centre fraction
+at most this bound. Pulling back its centre set gives a periodic cover. No injectivity on $F$ or $A$
+is needed. This proves the same upper inequality as the exchange
+argument.
+
+There is also a centre-specific version. For a local cover $A$,
+discard centres that meet no demand and set
+\[
+ S_c=\{s\in S:c+s\in F\},\qquad
+ I_c=\bigcap_{s\in S_c}(s-F).
+\]
+Here $-c\in I_c$. Choose a quotient injective on every $I_c$
+and repeat the argument with the marks that $c$ can actually use.
+Then
+\begin{equation}\label{alt:centre}
+                    c_G(S)\le\sum_{c\in A}\frac1{|I_c|}.
+\end{equation}
+This remains meaningful even if the common protected intersection
+is empty.
+
+For clarity about the correlation retained in a still finer bound,
+partition $F=\bigsqcup_{c\in A}F_c$ with nonempty $F_c\subset c+S$,
+and choose a quotient injective on $F-F$.
+Here $p$ is injective on $F$ as well, by subtracting a fixed element
+of $F$. For the selected anchor use the unique representative $f$
+and assign it to the $c$ with $f\in F_c$.
+For a fixed pair $(y,c)$, simultaneous use through each $f$ in a
+nonempty $J\subset F_c$ means that its anchor is earliest in a
+translate of $\bigcup_{f\in J}(f-F)$. Inclusion--exclusion therefore
+gives the pair-use probability
+\[
+ \theta_F(F_c)=
+ \sum_{\varnothing\ne J\subset F_c}
+       \frac{(-1)^{|J|+1}}{|\bigcup_{f\in J}(f-F)|},
+ \qquad
+ c_G(S)\le\sum_{c\in A}\theta_F(F_c).
+\]
+The alternating sum is an exact probability for a fixed pair;
+the sum over different offsets is an upper bound. Neither
+independence nor positivity of its individual summands is asserted.
+These refinements are not dependencies of the explicit relation
+radius in the main text.

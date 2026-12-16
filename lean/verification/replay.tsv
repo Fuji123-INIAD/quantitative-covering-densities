@@ -1,0 +1,6 @@
+BASE	3956
+SPECIAL	propext	axiom	false	false
+SPECIAL	Quot.sound	axiom	false	false
+SPECIAL	Classical.choice	axiom	false	false
+CLOSURE	42944	4360	4344
+REPLAY	2190

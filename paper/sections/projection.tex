@@ -1,0 +1,238 @@
+\section{Covering density under lattice quotients}\label{proj:section}
+
+Let $\Lambda$ be a free lattice of finite rank and $T\subset\Lambda$
+a nonempty finite set with $\langle T-T\rangle_{\Z}=\Lambda$.
+Let $L\le\Lambda$ have rank $d\ge1$, write
+$\pi:\Lambda\to\Lambda/L$, and equip $V=\Span_{\R}L$ with an inner product.
+Fix a real linear retraction $P:\Span_{\R}\Lambda\to V$, so $P|_V=I$.
+Define the width in direction $t$ by
+\[
+ h_P(t)=\max_{a,b\in T}\langle P(a-b),t\rangle .
+\]
+Here and below rationality of maps refers to matrices in integer bases of
+$\Lambda$ and $L$, as appropriate. The inner product can be arbitrary.
+
+\begin{theorem}[Anisotropic projection]\label{proj:matrix}
+Under these hypotheses, let $A:V\to V$ be real linear and satisfy
+\begin{equation}\label{proj:condition}
+ \langle(A-I)t,t\rangle\ge h_P(t)\qquad(t\in L\setminus\{0\}).
+\end{equation}
+Then $\det A>0$ and
+\[
+ c_{\Lambda/L}(\pi T)\le (\det A)c_\Lambda(T).
+\]
+For rational $P$, each periodic source cover of fraction $\rho$
+gives a periodic target cover of fraction at most $\rho\det A$.
+The theorem allows nonsymmetric $A$, nonsaturated $L$, finite quotients
+and coincidences among the projected marks.
+\end{theorem}
+
+We first transfer a cover using an arbitrary system of representatives.
+This separates the cost of covering from the geometry of the representatives.
+
+\subsection{A common lift for all marks}
+
+\begin{lemma}\label{proj:shared}
+Let $H,Q$ be finite abelian groups with paired marks $(h_i,s_i)\in H\times Q$
+from a finite nonempty list. Suppose $C+\{h_i\}_i=H$. For any map
+$\xi:Q\to H$ define
+\[
+ Z_y=\{\xi(y+s_i)-h_i\}_i,\qquad
+ B_a=\{y\in Q:(a+Z_y)\cap C\ne\varnothing\}\quad(a\in H).
+\]
+Then $B_a+\{s_i\}_i=Q$ for every $a$, and
+\[
+ \frac1{|H|}\sum_{a\in H}\frac{|B_a|}{|Q|}
+ =\frac1{|Q|}\sum_{y\in Q}\frac{|C-Z_y|}{|H|}
+ \le\frac{|C|}{|H|}\frac1{|Q|}\sum_{y\in Q}|Z_y|.
+\]
+\end{lemma}
+\begin{proof}
+Given $x\in Q$, choose $i$ with $a+\xi(x)-h_i\in C$.
+Then $y=x-s_i$ belongs to $B_a$. This step uses the same $\xi(x)$
+for all marks. Conversely, for a fixed $y$ exactly the shifts in $C-Z_y$
+include $y$ in $B_a$. Count the pairs $(a,y)$ and use
+$|C-Z_y|\le |C||Z_y|$.
+\end{proof}
+
+\begin{lemma}[Finite transfer]\label{proj:transfer}
+Suppose $P$ is rational. Fix a periodic source cover of fraction $\rho$
+and period $M\Lambda$, where $M$ is a positive integer.
+Let $H_0=\Lambda\cap\ker P$ and
+$Q=\Lambda/(L+MH_0)$. Choose a positive integer $D$ with
+$P\Lambda\subset G_D=D^{-1}L$ and a transversal $F\subset G_D$
+of $G_D/L$. For $E=F-PT$, one has
+\[
+ c_Q(\overline T)\le \rho\,\frac{|E|}{D^d},
+\]
+where $\overline T$ is the image in $Q$. The group $Q$ is finite and
+independent of $D,F$.
+\end{lemma}
+\begin{proof}
+One can always refine a source period to $M\Lambda$ by taking $M$
+equal to its index. The fraction is unchanged since every period class
+splits into the same number of classes. Clearing denominators gives $D$.
+For $z\in\Lambda$, $DPz\in L$ and $D(z-Pz)\in H_0$, so
+$MD\Lambda\subset L+MH_0$. This proves finiteness even when $L$ has
+full rank, in which case $Q=\Lambda/L$.
+
+Write $H=\Lambda/M\Lambda$ and use the source centres modulo $M\Lambda$
+as $C$ in Lemma~\ref{proj:shared}. Pair the images of each $b\in T$
+in $H$ and $Q$. For $u\in F$ and $x=[z]_Q$, choose the unique $t\in L$
+such that $Pz+t-u\in F$, and put $\xi_u(x)=[z+t]_H$.
+Replacing $z$ by $z+\ell+Mh$ with $\ell\in L$, $h\in H_0$
+replaces $t$ by $t-\ell$, giving the same lift in $H$.
+
+Fix $y=[z]_Q$. The test for $b$ uses the unique $t$ such that
+$Pz+Pb+t-u\in F$. Thus
+\[
+ N_u(z)=\{t\in L:Pz+t-u\in E\},\qquad
+ Z_y(u)=\{[z+t]_H:t\in N_u(z)\}.
+\]
+Reduction modulo $M\Lambda$ can identify different offsets. In particular
+\begin{equation}\label{proj:fibre}
+ \frac1{|F|}\sum_{u\in F}|Z_y(u)|
+ \le\frac1{|F|}\sum_{u\in F}|N_u(z)|
+ =\frac{|E|}{D^d}.
+\end{equation}
+Indeed, each $e\in E$ specifies exactly one $u\equiv Pz-e\bmod L$
+in $F$, then exactly one $t=e+u-Pz$, and $|F|=D^d$.
+Average Lemma~\ref{proj:shared} over $u$ to obtain the bound for some
+pair of shifts. Pulling back from $Q$ gives period $\pi(MH_0)$ in
+$\Lambda/L$.
+\end{proof}
+
+For instance, take $\Lambda=\Z^2$, $L=\Z e_1$, $P$ the first coordinate
+projection, $T=\{0,e_1,e_2\}$, $M=D=1$, $F=\{0\}$ and all source
+points as centres. The left side of \eqref{proj:fibre} is $1$ and
+the right side is $2$.
+
+\subsection{Excluding collisions}
+
+We use the residue class count underlying Henk's symmetric convex body
+bound \cite[Lemma~2.1]{Henk} and its nonsymmetric version in
+Malikiosis \cite[Lemma~2.2]{Malikiosis}. For a finite $E\subset G_D$,
+it suffices to exclude nonzero differences in a sublattice to bound
+$|E|$ by its index. Here the choice of sublattice comes from
+\eqref{proj:condition}.
+
+\begin{proof}[Proof of Theorem~\ref{proj:matrix}]
+Since $h_P\ge0$, the quadratic form $\langle(A-I)v,v\rangle$ is
+nonnegative on $L$, hence on $\Span_{\Q}L$ by scaling and on $V$
+by continuity. Only nonnegativity extends in this way.
+For $0\le u\le1$, the map $I+u(A-I)$ has quadratic form at least
+$\|v\|^2$ on every $v$, so it is invertible. The determinant along
+this path starts at $1$ and never vanishes.
+
+First assume $P,A$ rational. In Lemma~\ref{proj:transfer} choose a common denominator $D$
+so that $AL\subset G_D$ as well.
+In each class of $G_D/L$ choose a representative of minimum norm,
+breaking ties by choosing the lexicographically least coordinate
+vector in a fixed ordered basis of $V$.
+Such a choice exists by finiteness in bounded balls. For $x,y\in F$
+and $0\ne t\in L$,
+\[
+ \langle x-y,t\rangle<\|t\|^2.
+\]
+Indeed, comparing $x$ with $x-t$ and $y$ with $y+t$ bounds
+$\langle x,t\rangle$ and $-\langle y,t\rangle$ by $\|t\|^2/2$ each.
+Equality in the sum would make both comparisons ties. If $t$ is
+lexicographically positive, $x-t$ precedes $x$. Otherwise $y+t$
+precedes $y$. Both alternatives contradict the choice.
+
+If two distinct elements of $E$ agreed modulo $AL$, we would have
+$At=x-y-P(a-b)$ for $0\ne t\in L$, $x,y\in F$, $a,b\in T$. Thus
+\[
+ \langle At,t\rangle<\|t\|^2+h_P(t)\le\langle At,t\rangle,
+\]
+a contradiction. In the basis of $G_D$ obtained by dividing a basis
+of $L$ by $D$, the generators of $AL$ have matrix $DA$. Hence
+$|E|\le[G_D:AL]=D^d\det A$ by the lattice index formula
+(integer row and column reduction to diagonal form preserves the index
+and absolute determinant). Lemma~\ref{proj:transfer} now gives
+$c_Q(\overline T)\le\rho\det A$.
+
+Keep $P$ rational and allow real $A$. For $u>0$ approximate $A+2uI$
+by a rational matrix $A_u$ within $u$ in operator norm. Then
+$\langle(A_u-A)t,t\rangle\ge u\|t\|^2$, so the same bound holds with
+$A_u$. The minimum $c_Q(\overline T)$ is fixed as $u\downarrow0$.
+Continuity gives the bound with $A$, and pulling back a minimizer
+proves the periodic assertion. Infimize over source covers.
+
+Finally approximate real $P$ by rational retractions $P_n$ by extending
+a rational basis of $V$ to one of the ambient rational space and
+approximating only the images of the complementary vectors. Put
+$\mu=\min_{0\ne t\in L}\|t\|$ and
+$\beta_n=\max_{a,b\in T}\|(P_n-P)(a-b)\|\to0$. For $0\ne t\in L$,
+\[
+ h_{P_n}(t)\le h_P(t)+\beta_n\|t\|
+ \le h_P(t)+(\beta_n/\mu)\|t\|^2.
+\]
+Apply the rational retraction result to $P_n,A+(\beta_n/\mu)I$ and
+pass to the limit in the determinant. The finite periods may vary in
+this step, so the conclusion compares infima.
+\end{proof}
+
+\begin{corollary}[Directional and diameter estimates]\label{proj:direction}
+Let $\delta=\diam(PT)$, $\mu=\min_{0\ne t\in L}\|t\|$ and
+$\eta=\max_{0\ne t\in L}h_P(t)/\|t\|^2$. Then
+\[
+ c_{\Lambda/L}(\pi T)
+ \le (1+\eta)^d c_\Lambda(T)
+ \le (1+\delta/\mu)^d c_\Lambda(T).
+\]
+If $L$ has an orthogonal integer basis $\ell_i u_i$ with $\ell_i>0$
+and $\|u_i\|=1$, one also has
+\[
+ c_{\Lambda/L}(\pi T)\le c_\Lambda(T)
+ \prod_{i=1}^d(1+h_P(u_i)/\ell_i).
+\]
+\end{corollary}
+\begin{proof}
+The differences $P(T-T)$ span $V$, so each nonzero direction has
+positive width. The ratio is bounded by $\delta/\|t\|$, tending to
+zero at infinity, and hence attains its maximum. Apply the theorem
+with $A=(1+\eta)I$. For the product take the indicated factors as
+diagonal entries in the basis $u_i$. For $t=\sum_i n_i\ell_i u_i\in L$,
+\[
+ h_P(t)\le\sum_i |n_i|\ell_i h_P(u_i)
+ \le\sum_i n_i^2\ell_i h_P(u_i)=\langle(A-I)t,t\rangle .
+\]
+\end{proof}
+
+\subsection{Examples of the loss in projection}
+
+For $\Lambda=\Z$, $T=\{0,1\}$, $L=(2n+1)\Z$, $n\ge1$, $P=I$,
+the source density is $1/2$ by counting and the even centres.
+The quotient needs at least $n+1$ centres and $0,2,\ldots,2n$ suffice.
+Thus the diameter factor $1+1/(2n+1)$ is attained for these
+nonsaturated kernels.
+
+For a comparison in a free quotient, let $x_1,\ldots,x_d$ be an integer
+basis of $\Z^d$ and $N_i\ge1$ integers. Send $e_i,e_{d+i}$ of $\Z^{2d}$
+to $x_i,-N_ix_i$ respectively. A basis of the kernel is
+$u_i=N_i e_i+e_{d+i}$ since these vectors together with the first $d$
+coordinate vectors form an integer basis. Make the $u_i$ orthonormal
+and put $Pe_i=Pe_{d+i}=u_i/(N_i+1)$, so $Pu_i=u_i$.
+For $T=\{0,e_1,\ldots,e_{2d}\}$ the source density is $1/(2d+1)$ since
+the kernel of $e_i\mapsto i\bmod(2d+1)$ tiles with $T$, attaining
+the counting bound. Take $D$ divisible by every $N_i+1$ and take
+$F$ with each $u_i$-coordinate in $\{0,1/D,\ldots,(D-1)/D\}$.
+Each shift $-u_i/(N_i+1)$ adds exactly $D^d/(N_i+1)$ points outside
+$F$, characterized by a negative $i$th coordinate and all others
+nonnegative. These additions are disjoint, so Lemma~\ref{proj:transfer}
+gives
+\[
+ c_{\Z^d}(\{0\}\cup\{x_i,-N_i x_i:1\le i\le d\})
+ \le\frac{1+\sum_i 1/(N_i+1)}{2d+1}.
+\]
+For $(N_1,N_2)=(2,10)$, $\mu=1$, $\delta=\sqrt{130}/33$ and
+$\eta=1/3$ since $h_P(a u_1+b u_2)\le |a|/3+|b|/11\le(a^2+b^2)/3$
+for integers $a,b$, with equality at $(1,0)$. The window, diagonal
+matrix, directional and diameter bounds, respectively, satisfy
+\[
+ \frac{47}{165}<\frac{16}{55}<\frac{16}{45}
+ <\frac15(1+\sqrt{130}/33)^2 .
+\]
+This compares the displayed choices at a fixed metric and retraction.
+It leaves the optimal target density and optimization over projections open.
