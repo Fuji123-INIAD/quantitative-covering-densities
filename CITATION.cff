@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the preliminary manuscript using preferred-citation. Cite a Git commit when referring to a particular snapshot of the reproducibility package."
+title: "Integer Relations and Quantitative Bounds for Translational Covering Densities"
+type: software
+authors:
+  - given-names: Yuki
+    family-names: Fujita
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0006-0581-6828"
+repository-code: "https://github.com/Fuji123-INIAD/quantitative-covering-densities"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Reproducibility package for a human-supervised AI-driven preliminary mathematical research draft. AI systems performed a substantial majority of the research, proof development and drafting. Original Lean and verification/build code use MIT; the original manuscript, documentation and research data use CC BY 4.0, to the extent of licensable rights."
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Integer Relations and Quantitative Bounds for Translational Covering Densities"
+  authors:
+    - given-names: Yuki
+      family-names: Fujita
+      affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0006-0581-6828"
+  url: "https://github.com/Fuji123-INIAD/quantitative-covering-densities/blob/main/paper/main.pdf"
+  license: CC-BY-4.0
+  abstract: "Preliminary AI-driven mathematical research draft. Human expert review, the author's independent verification and three full-text literature comparisons remain outstanding."
