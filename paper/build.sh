@@ -6,7 +6,7 @@ trap 'rm -rf "$work"' EXIT
 cp -R sections appendices main.tex references.bib "$work/"
 (
   cd "$work"
-  export SOURCE_DATE_EPOCH=1797292800
+  export SOURCE_DATE_EPOCH=1797379200
   tectonic -X compile main.tex --keep-logs --keep-intermediates
 )
 python3 check.py "$work"
